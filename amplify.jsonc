@@ -2,7 +2,7 @@
   "name": "tinybots",
   "deploy": {
     "install": "echo no install needed",
-    "build": "python3 -m zipfile -e *.zip unzipped && HOME_PAGE=$(find unzipped -name index.html -not -path '*/node_modules/*' -not -path '*/__MACOSX/*' | awk '{print gsub(\"/\",\"/\"), $0}' | sort -n | head -1 | cut -d' ' -f2-) && test -n \"$HOME_PAGE\" && mv \"$(dirname \"$HOME_PAGE\")\" dist",
+    "build": "mkdir -p /tmp/site && cp -r . /tmp/site && rm -rf /tmp/site/.git /tmp/site/.env* /tmp/site/amplify.jsonc && mv /tmp/site dist",
     "output_directory": "dist"
   }
 }
