@@ -541,11 +541,11 @@ section{position:relative;padding:120px 0}
 .drone svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 22px 18px rgba(15,23,42,.28))}
 .drone .bob{animation:dbob 2.4s ease-in-out infinite}
 @keyframes dbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
-.d1{width:150px;offset-path:path('M -180 70 C 160 0, 360 120, 620 40 S 1060 -20, 1280 70 S 1640 10, 1960 50');animation:dfly 19s linear infinite}
+.d1{width:150px;offset-path:path('M -180 60 C 160 46, 360 74, 620 58 S 1060 48, 1280 62 S 1640 50, 1960 60 S 2400 52, 2760 60');animation:dfly 26s linear infinite}
 .d1 .bob{animation-duration:2.2s}
-.d2{width:86px;opacity:.6;filter:blur(.6px);z-index:-1;offset-path:path('M 1960 360 C 1560 430, 1180 300, 860 380 S 300 470, -160 360');animation:dfly 31s linear infinite -9s}
+.d2{width:96px;z-index:-1;offset-path:path('M 2760 62 C 2300 48, 1980 70, 1560 56 S 700 68, 340 54 S 0 60, -180 62');animation:dfly 34s linear infinite -19s}
 .d2 .bob{animation-duration:3.1s}
-.hero-visual .d3{z-index:5;left:auto;right:-34px;top:-52px;width:140px;offset-path:path('M 0 0 C 40 -26 90 26 130 0 S 40 26 0 0');animation:dfly 9s ease-in-out infinite}
+.hero-visual .d3{z-index:5;left:auto;right:44px;top:-30px;width:140px;offset-path:path('M 0 0 C 40 -26 90 26 130 0 S 40 26 0 0');animation:dfly 9s ease-in-out infinite}
 .d4{width:130px;offset-path:path('M -160 120 C 200 40, 420 170, 760 90 S 1200 40, 1500 120 S 1800 80, 1980 110');animation:dfly 22s linear infinite -4s}
 @keyframes dfly{to{offset-distance:100%}}
 .rot{transform-box:fill-box;transform-origin:center;animation:drot .1s linear infinite alternate}
@@ -559,7 +559,7 @@ section{position:relative;padding:120px 0}
 .swing{transform-box:view-box;transform-origin:80px 66px;animation:dswing 2.4s ease-in-out infinite}
 @keyframes dswing{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
 .d-trail{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none}
-@media (max-width:820px){.d2,.d4{display:none}.d1{width:96px}.hero-visual .d3{width:96px;right:2px;top:-40px}}
+@media (max-width:820px){.d2,.d4{display:none}.d1{width:96px}.hero-visual .d3{width:96px;right:68px;top:-26px}}
 @media (prefers-reduced-motion:reduce){.d1,.d2,.d4{display:none}.d3{animation:none!important}}
 
 
@@ -1230,7 +1230,7 @@ html[data-theme="dark"] .ec-b>.tile-ic{background:#2a1d14!important}
 .aud-t:not([aria-selected="true"]):hover{color:var(--brand)}
 .aud-pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 9px);border-radius:15px;background:var(--grad);box-shadow:0 10px 24px -10px rgba(255,90,20,.7);transition:transform .45s cubic-bezier(.34,1.4,.64,1)}
 .aud[data-on="schools"] .aud-pill{transform:translateX(calc(100% + 6px))}
-.aud-wrap + #audSchools .hero, .aud-wrap ~ #audSchools > section:first-child{padding-top:40px}
+.aud-wrap + #audSchools .hero, .aud-wrap ~ #audSchools > section:first-child{padding-top:112px} @media (max-width:900px){.aud-wrap + #audSchools .hero, .aud-wrap ~ #audSchools > section:first-child{padding-top:92px}.hero-visual{margin-top:64px}}
 html[data-theme="dark"] .aud{background:#24170f;border-color:rgba(255,255,255,.1)}
 .aud-pane[hidden]{display:none!important}
 html.aud-p .rail{display:none!important}
