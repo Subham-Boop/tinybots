@@ -1,0 +1,8 @@
+{
+  "name": "tinybots",
+  "deploy": {
+    "install": "echo no install needed",
+    "build": "mkdir -p /tmp/site && cp -r . /tmp/site && rm -rf /tmp/site/.git /tmp/site/.env* /tmp/site/amplify.jsonc && mv /tmp/site dist",
+    "output_directory": "dist"
+  }
+}
