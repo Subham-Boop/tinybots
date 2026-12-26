@@ -117,3 +117,10 @@ body:has(form :focus) .sbar,body:has(form :focus) .wa,body:has(form :focus) .cl{
 .sp-more{text-align:center;margin-top:6px}
 @media (max-width:720px),(prefers-reduced-motion:reduce){.sp-view{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.sp-view::-webkit-scrollbar{display:none}.sp-track{animation:none;padding-left:20px}.sp-dup{display:none}.sp-card{scroll-snap-align:center}}
 @media (max-width:720px){.sp-card{width:80vw;height:60vw;margin-right:14px}}
+
+/* solution-photos */
+.hs-solart:has(.sol-photo){height:250px!important}
+.sol-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .6s}
+.hs-solc:hover .sol-photo{transform:scale(1.05)}
+.hs-solart:has(.sol-photo) .sol-scene{display:none}
+.hs-solart:has(.sol-photo) .hs-n{color:#fff;top:12px!important;right:12px;padding:5px 12px;font-size:18px!important;line-height:1.2;border-radius:99px;background:rgba(30,12,2,.6)}
