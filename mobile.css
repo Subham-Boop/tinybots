@@ -70,3 +70,15 @@ footer{padding-bottom:84px!important}
 #bkParents .bk-grid>:nth-child(5) input,#bkParents .bk-grid>:nth-child(6) input{padding-left:14px!important;padding-right:10px!important}
 body:has(form :focus) .sbar,body:has(form :focus) .wa,body:has(form :focus) .cl{opacity:0;pointer-events:none}
 }
+.bk-contact>a,.bk-contact>div{flex-wrap:wrap;overflow:hidden;align-content:flex-start}
+.bk-contact>*::before{content:"";flex:0 0 calc(100% + 32px);height:150px;margin:-16px -16px 2px;background:#f3e3d6 center/cover no-repeat}
+.bk-contact>*>div{flex:1;min-width:0}
+.bk-contact>:nth-child(1)::before{background-image:url(images/real/trainer-session-college.jpg);background-position:50% 45%}
+.bk-contact>:nth-child(2)::before{background-image:url(images/gripper-remote.jpg);background-position:50% 35%}
+.bk-contact>:nth-child(3)::before{background-image:url(images/real/alandi-road-centre.jpg);background-position:50% 12%}
+.bk-contact>:nth-child(4)::before{background-image:url(images/real/classroom-kits-session.jpg);background-position:50% 60%}
+@media (max-width:720px){
+.bk-contact>*{flex-wrap:nowrap!important}
+.bk-contact>*::before{flex:none;width:calc(100% + 28px);height:104px;margin:-14px -14px 2px}
+.bk-contact>*>div{flex:none;width:100%}
+}
