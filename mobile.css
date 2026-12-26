@@ -86,3 +86,10 @@ body:has(form :focus) .sbar,body:has(form :focus) .wa,body:has(form :focus) .cl{
 .hs-collage .cut img.cutout{object-fit:contain;padding:10px;box-sizing:border-box}
 .hs-collage .c2.cut,.hs-collage .c2.cut img.cutout{background:radial-gradient(circle at 50% 40%,#fffbe8,#ffe08a)}
 .hs-collage .c3.cut,.hs-collage .c3.cut img.cutout{background:radial-gradient(circle at 50% 40%,#effbff,#a9dcf0)}
+
+/* stage-drone */
+.stage .d5{z-index:2;left:4%;top:19%;width:25%;offset-path:none;animation:d5fly 7s ease-in-out infinite}
+.stage .d5 svg{filter:drop-shadow(0 0 14px rgba(255,190,110,.55))}
+.stage .d5 line,.stage .d5 path[stroke-linecap=round]:not([stroke="#fff"]){stroke:#ffe3c2}
+@keyframes d5fly{0%,100%{transform:translate(0,0)}25%{transform:translate(14%,-14%)}50%{transform:translate(20%,8%)}75%{transform:translate(4%,16%)}}
+@media (max-width:720px){.stage .d5{top:21%;left:3%;width:26%}}
