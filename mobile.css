@@ -73,12 +73,16 @@ body:has(form :focus) .sbar,body:has(form :focus) .wa,body:has(form :focus) .cl{
 .bk-contact>a,.bk-contact>div{flex-wrap:wrap;overflow:hidden;align-content:flex-start}
 .bk-contact>*::before{content:"";flex:0 0 calc(100% + 32px);height:150px;margin:-16px -16px 2px;background:#f3e3d6 center/cover no-repeat}
 .bk-contact>*>div{flex:1;min-width:0}
-.bk-contact>:nth-child(1)::before{background-image:url(images/real/trainer-session-college.jpg);background-position:50% 45%}
-.bk-contact>:nth-child(2)::before{background-image:url(images/gripper-remote.jpg);background-position:50% 35%}
-.bk-contact>:nth-child(3)::before{background-image:url(images/real/alandi-road-centre.jpg);background-position:50% 12%}
-.bk-contact>:nth-child(4)::before{background-image:url(images/real/classroom-kits-session.jpg);background-position:50% 60%}
+.bk-contact>:nth-child(1)::before{background-image:url(images/robots/cute-call.jpg);background-position:50% 50%}
+.bk-contact>:nth-child(2)::before{background-image:url(images/robots/cute-chat.jpg);background-position:50% 50%}
+.bk-contact>:nth-child(3)::before{background-image:url(images/robots/cute-visit.jpg);background-position:42% 50%}
+.bk-contact>:nth-child(4)::before{background-image:url(images/robots/cute-hours.jpg);background-position:50% 50%}
 @media (max-width:720px){
 .bk-contact>*{flex-wrap:nowrap!important}
 .bk-contact>*::before{flex:none;width:calc(100% + 28px);height:104px;margin:-14px -14px 2px}
 .bk-contact>*>div{flex:none;width:100%}
 }
+/* collage-cutouts */
+.hs-collage .cut img.cutout{object-fit:contain;padding:10px;box-sizing:border-box}
+.hs-collage .c2.cut,.hs-collage .c2.cut img.cutout{background:radial-gradient(circle at 50% 40%,#fffbe8,#ffe08a)}
+.hs-collage .c3.cut,.hs-collage .c3.cut img.cutout{background:radial-gradient(circle at 50% 40%,#effbff,#a9dcf0)}
