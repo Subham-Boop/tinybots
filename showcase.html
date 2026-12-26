@@ -1534,7 +1534,7 @@ img,svg,video{max-width:100%}
     <div class="head split reveal"><div><span class="eyebrow"><span class="dot"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg></span>Showcase</span><h2 class="h2" style="margin-bottom:0">Real kids. <span class="grad">Real builds.</span></h2></div>
       <div class="filters" role="group" aria-label="Filter gallery" id="filters"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="robots">Robots</button><button aria-pressed="false" data-f="science">Science</button><button aria-pressed="false" data-f="events">Events</button><button aria-pressed="false" data-f="videos">Videos</button></div></div>
     <div class="gal reveal" id="gal"></div>
-    <p style="margin-top:20px;font-size:13.5px;color:#7d84a1">Illustrated placeholders. Replace with real WebP/AVIF photos from your workshops.</p>
+    
   </div>
 </section>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lb-btn lb-close" id="lbX" aria-label="Close"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><button class="lb-btn lb-prev" id="lbP" aria-label="Previous"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div class="lb-stage" id="lbS"></div><button class="lb-btn lb-next" id="lbN" aria-label="Next"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
@@ -1678,7 +1678,18 @@ const PLANS=[
 ];
 const GMAPS="https://www.google.com/maps/place/TinyBots+Robotics,STEM+%26+Coding/@18.6480971,73.8803467,3a,75y,90t/data=!3m8!1e5!3m6!1sCIHM0ogKEICAgIC7hsG3LA!2e10!3e10!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb4OvEws7jVHk-s7-7QoiSAkeFt4pZ83obH_4WUp2_JkYFQnqzWCI3peq6eW4rGJLqrgFo70JAxaBGULf5yK3bfo6MXQQCxUjfVluPbLx_MHIUL4NiQSv_xgeIrgTx1jQ6ayLDc_%3Dw203-h114-k-no!7i3840!8i2160!4m7!3m6!1s0x3bc2c740a301a2e9:0x79d25e36680d6436!8m2!3d18.6481988!4d73.8803567!10e5!16s%2Fg%2F11h12t0jl7";
 const GAL=[
- {c:"robots",s:"big",bg:"#1d1d24",img:"images/gripper-arm-1.jpg",t:"Robotic gripper arm with wired remote",d:"Young Engineers · Real build"},
+ {c:"science",s:"big",bg:"#2a1a10",img:"images/students/balloon-cars.webp",t:"Balloon-powered cars",d:"Air pressure in action"},
+ {c:"events",bg:"#2a1a10",img:"images/students/mentor-robot-car.webp",t:"Learning with a mentor",d:"One-to-one guidance"},
+ {c:"science",bg:"#2a1a10",img:"images/students/led-circuit.webp",t:"Building an LED circuit",d:"Breadboard electronics"},
+ {c:"robots",bg:"#2a1a10",img:"images/students/motor-wheel-build.webp",t:"Fitting the motor and wheel",d:"Robot car build"},
+ {c:"robots",bg:"#2a1a10",img:"images/students/coding-together.webp",t:"Coding their own circuits",d:"Arduino programming"},
+ {c:"science",s:"big",bg:"#2a1a10",img:"images/students/pipe-turbine.webp",t:"Pipe turbine models",d:"Turning motion into power"},
+ {c:"robots",s:"big",bg:"#2a1a10",img:"images/students/robot-car-workbench.webp",t:"Robot cars on the workbench",d:"Final assembly"},
+ {c:"robots",bg:"#2a1a10",img:"images/students/robot-car-wiring.webp",t:"Wiring a robot car",d:"Motors, sensors and code"},
+ {c:"science",bg:"#2a1a10",img:"images/students/green-pendulum.webp",t:"Motorised pendulum model",d:"Motors and mechanisms"},
+ {c:"science",bg:"#2a1a10",img:"images/students/blue-wooden-model.webp",t:"Mechanical models in class",d:"Gears, shafts and motors"},
+ {c:"robots",bg:"#2a1a10",img:"images/students/arduino-breadboard.webp",t:"Arduino and breadboard",d:"First steps in electronics"},
+ {c:"robots",bg:"#1d1d24",img:"images/gripper-arm-1.jpg",t:"Robotic gripper arm with wired remote",d:"Young Engineers · Real build"},
  {c:"science",bg:"#dbe7f5",img:"images/solar-car-1.jpg",t:"Solar car ready to roll",d:"Bot Builders · Real build"},
  {c:"robots",bg:"#ffe2b8",img:"images/robot-buddy-1.jpg",pos:"center 90%",t:"Robot buddy",d:"Little Makers · Real build"},
  {c:"robots",bg:"radial-gradient(circle at 50% 40%,#fff6ec,#ffc999)",img:"images/gripper-arm-cutout.webp",cut:1,t:"Robotic gripper arm",d:"Young Engineers · Real build"},
@@ -1688,9 +1699,7 @@ const GAL=[
  {c:"videos",bg:"#1d140d",img:"images/real/video-centre-gripper.jpg",t:"Testing her robotic gripper",d:"0:21 video · opens on Google Maps",v:"0:21",href:GMAPS},
  {c:"videos",bg:"#1d140d",img:"images/real/video-students-session.jpg",t:"Students at a TinyBots session",d:"0:15 video · opens on Google Maps",v:"0:15",href:GMAPS},
  {c:"science",bg:"#dbe7f5",img:"images/solar-car-2.jpg",pos:"center 100%",t:"Solar panel close-up",d:"Bot Builders"},
- {c:"robots",bg:"#1d1d24",img:"images/gripper-front.jpg",t:"Gears and motors up close",d:"Young Engineers"},
- {c:"events",bg:"linear-gradient(140deg,#c3b5ff,#5b3df0)",sc:"trophy",t:"Science fair winners",d:"Partner school"},
- {c:"science",bg:"linear-gradient(140deg,#9cd1ff,#3b82f6)",sc:"windmill",t:"Windmill team",d:"Bot Builders"}
+ {c:"robots",bg:"#1d1d24",img:"images/gripper-front.jpg",t:"Gears and motors up close",d:"Young Engineers"}
 ];
 const AVC=["#ff8a3d","#5b4cf0","#0fb59f","#f43f5e","#3b82f6","#16a34a"];
 const REV={

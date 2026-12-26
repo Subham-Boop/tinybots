@@ -102,3 +102,18 @@ body:has(form :focus) .sbar,body:has(form :focus) .wa,body:has(form :focus) .cl{
 .soc a[aria-label=YouTube],.soc a[aria-label=YouTube]:hover{background:#e62117}
 .soc a[aria-label=Facebook],.soc a[aria-label=Facebook]:hover{background:#1877f2}
 .soc a[aria-label=LinkedIn],.soc a[aria-label=LinkedIn]:hover{background:#0a66c2}
+/* student-photos */
+.gal{grid-auto-flow:dense}
+.ph .art img:not(.cutout){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp{overflow:hidden}
+.sp-view{overflow:hidden;padding:8px 0 26px}
+.sp-track{display:flex;width:max-content;animation:spmove 70s linear infinite}
+.sp-view:hover .sp-track,.sp-view:focus-within .sp-track{animation-play-state:paused}
+@keyframes spmove{to{transform:translateX(-50%)}}
+.sp-card{position:relative;flex:none;width:360px;height:270px;margin-right:20px;border-radius:22px;overflow:hidden;border:5px solid #fff;box-shadow:0 14px 30px rgba(90,40,10,.18);background:#fff}
+.sp-card img{width:100%;height:100%;object-fit:cover;display:block;border-radius:16px;transition:transform .6s}
+.sp-card:hover img{transform:scale(1.05)}
+.sp-card span{position:absolute;left:0;right:0;bottom:0;padding:38px 16px 13px;color:#fff;font:700 15px var(--font-d);background:linear-gradient(transparent,rgba(20,8,0,.8));border-radius:0 0 16px 16px}
+.sp-more{text-align:center;margin-top:6px}
+@media (max-width:720px),(prefers-reduced-motion:reduce){.sp-view{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.sp-view::-webkit-scrollbar{display:none}.sp-track{animation:none;padding-left:20px}.sp-dup{display:none}.sp-card{scroll-snap-align:center}}
+@media (max-width:720px){.sp-card{width:80vw;height:60vw;margin-right:14px}}
