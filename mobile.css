@@ -93,3 +93,12 @@ body:has(form :focus) .sbar,body:has(form :focus) .wa,body:has(form :focus) .cl{
 .stage .d5 line,.stage .d5 path[stroke-linecap=round]:not([stroke="#fff"]){stroke:#ffe3c2}
 @keyframes d5fly{0%,100%{transform:translate(0,0)}25%{transform:translate(14%,-14%)}50%{transform:translate(20%,8%)}75%{transform:translate(4%,16%)}}
 @media (max-width:720px){.stage .d5{top:21%;left:3%;width:26%}}
+/* social-icons */
+.soc{gap:12px}
+.soc a{width:44px;height:44px;border:0;transition:transform .25s,box-shadow .25s}
+.soc a:hover{transform:translateY(-4px) scale(1.06);box-shadow:0 10px 22px rgba(0,0,0,.4)}
+.soc svg{width:21px;height:21px;fill:none;stroke:#fff;color:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.soc a[aria-label=Instagram],.soc a[aria-label=Instagram]:hover{background:linear-gradient(45deg,#f9a825,#e1306c 55%,#833ab4)}
+.soc a[aria-label=YouTube],.soc a[aria-label=YouTube]:hover{background:#e62117}
+.soc a[aria-label=Facebook],.soc a[aria-label=Facebook]:hover{background:#1877f2}
+.soc a[aria-label=LinkedIn],.soc a[aria-label=LinkedIn]:hover{background:#0a66c2}
