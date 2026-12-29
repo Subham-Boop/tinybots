@@ -240,3 +240,18 @@ section.dark:not(.phero){padding-top:64px!important;padding-bottom:64px!importan
 /* full-pair */
 @media (min-width:1081px){.b2>.ic-ph,.b3>.ic-ph{aspect-ratio:9/10}}
 @media (max-width:1080px){.bento>.b2>.ic-ph,.bento>.b3>.ic-ph{height:auto!important;aspect-ratio:9/10}}
+/* light-page */
+.grad{animation:none!important}
+.btn::after,.bk-submit::after,.livewire::after{animation:none!important}
+.tb-rest *,.tb-rest *::before,.tb-rest *::after,.tb-idle *,.tb-idle *::before,.tb-idle *::after{animation-play-state:paused!important}
+.tilt:not(.tilting){will-change:auto}
+.tilt:not(.tilting)>.glare{display:none}
+.header-in,.sbar,.stage-tag,.hs-online .scr{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.drone svg,.ul-car svg,.rail .fl,.rail .el{filter:none!important}
+#bot [filter]{filter:none!important;opacity:.35}
+.rail .nd.flash:not(:hover):not(:focus-visible) span{opacity:0}
+.bot svg{filter:none!important}
+.header-in{background:rgba(255,248,240,.97)!important}
+html[data-theme="dark"] .header-in{background:rgba(18,10,5,.97)!important}
+.ul-car{left:0!important;filter:none!important;animation-name:ulgo!important}
+@keyframes ulgo{0%{transform:translateX(-.6em);opacity:0}4%,92%{opacity:1}100%{transform:translateX(var(--run,7em));opacity:0}}

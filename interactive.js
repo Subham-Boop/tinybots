@@ -65,3 +65,29 @@
     if (e.target.closest('.tb-p')) show(at - 1); else if (e.target.closest('.tb-n')) show(at + 1); else if (!e.target.closest('figure')) shut();
   });
 })();
+
+/* Light page: rest animations that are off screen, or when nobody is using the page */
+(function () {
+  var root = document.documentElement, timer;
+  if ('IntersectionObserver' in window) {
+    var eye = new IntersectionObserver(function (list) {
+      list.forEach(function (x) { x.target.classList.toggle('tb-rest', !x.isIntersecting); });
+    }, { rootMargin: '80px' });
+    [].forEach.call(document.querySelectorAll('section,footer'), function (s) { if (!s.querySelector('section')) eye.observe(s); });
+  }
+  function rest() { root.classList.add('tb-idle'); }
+  function wake() { root.classList.remove('tb-idle'); clearTimeout(timer); timer = setTimeout(rest, 30000); }
+  ['mousemove', 'scroll', 'touchstart', 'keydown', 'focus'].forEach(function (e) { addEventListener(e, wake, { passive: true }); });
+  addEventListener('blur', rest);
+  wake();
+})();
+
+/* Little car drives along the underline */
+(function () {
+  function fit() {
+    [].forEach.call(document.querySelectorAll('.ul-car'), function (c) {
+      var p = c.offsetParent; if (p) c.style.setProperty('--run', (p.offsetWidth - parseFloat(getComputedStyle(c).fontSize) * .9) + 'px');
+    });
+  }
+  fit(); addEventListener('load', fit); addEventListener('resize', fit);
+})();
