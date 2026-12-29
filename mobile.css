@@ -277,3 +277,8 @@ html[data-theme="dark"] .header-in{background:#1d1009!important}
 .stage .lights span{filter:none!important;border-radius:0!important;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
 .tb-move body *{transition:none!important}
 .tb-move main,.tb-move section{pointer-events:none!important}
+
+/* grid-back: blueprint lines stay still behind the page, so scrolling does not redraw them */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;will-change:transform;background:url(images/brand/grid-light.webp) center top/1200px 1800px}
+html[data-theme="dark"] body::before{background-image:url(images/brand/grid-night.webp)}
+.dark,.phero,.announce{background-image:url(images/brand/grid-dark.webp),radial-gradient(ellipse at 50% 0%,#4a230c,#2a160b 70%)!important;background-size:1200px 1800px,100% 100%!important;background-position:center top,0 0!important}

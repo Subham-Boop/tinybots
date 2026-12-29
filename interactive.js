@@ -111,7 +111,7 @@
 /* Run the endless animations together at 20 frames a second instead of 60 */
 (function () {
   if (!document.getAnimations || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  var list = [], root = document.documentElement, STEP = 50, n = 0;
+  var list = [], root = document.documentElement, STEP = 50, n = 0, KEEP = '.drone';
   function scan() {
     list = document.getAnimations().filter(function (a) {
       var t = a.effect && a.effect.getTiming && a.effect.getTiming();
@@ -120,11 +120,13 @@
     list.forEach(function (a) { if (a.playState === 'running') a.pause(); });
   }
   setInterval(function () {
-    if (document.hidden || root.classList.contains('tb-idle') || root.classList.contains('tb-move')) return;
+    if (document.hidden) return;
+    /* drones-fly: only the drones keep going while the rest of the page is resting */
+    var calm = root.classList.contains('tb-idle') || root.classList.contains('tb-move');
     if (n++ % 20 === 0) scan();
     list.forEach(function (a) {
       var el = a.effect.target;
-      if (el.closest('.tb-rest') || (el.classList.contains('sp-track') && el.parentNode.matches(':hover'))) return;
+      if ((calm && !el.closest(KEEP)) || el.closest('.tb-rest') || (el.classList.contains('sp-track') && el.parentNode.matches(':hover'))) return;
       a.currentTime = (a.currentTime || 0) + STEP;
     });
   }, STEP);
