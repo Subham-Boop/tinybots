@@ -137,3 +137,7 @@ body:has(form :focus) .sbar,body:has(form :focus) .wa,body:has(form :focus) .cl{
 #google-reviews:not(:empty){margin-top:28px}
 @media (max-width:820px){.grv{grid-template-columns:1fr}.grv-map{min-height:320px}}
 #reviews .rating{display:none}
+/* workshop-photos */
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sp-grid .sp-card{width:auto;height:auto;aspect-ratio:4/3;margin:0}
+@media (max-width:720px){.sp-grid{grid-template-columns:1fr 1fr;gap:12px}.sp-grid .sp-card{border-width:3px;border-radius:16px}.sp-grid .sp-card span{font-size:12.5px;padding:26px 10px 9px}}
