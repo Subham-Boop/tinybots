@@ -236,3 +236,7 @@ section.dark:not(.phero){padding-top:64px!important;padding-bottom:64px!importan
 @media (max-width:720px){.b1>.ic-ph,.b>.ic-ph{height:auto;aspect-ratio:3/2}}
 /* full-model */
 .bento>.b1>.ic-ph{height:auto!important;aspect-ratio:3/2}
+
+/* full-pair */
+@media (min-width:1081px){.b2>.ic-ph,.b3>.ic-ph{aspect-ratio:9/10}}
+@media (max-width:1080px){.bento>.b2>.ic-ph,.bento>.b3>.ic-ph{height:auto!important;aspect-ratio:9/10}}
