@@ -44,8 +44,6 @@ section{padding-top:52px;padding-bottom:52px}
 #bkParents .bk-grid>*{grid-column:1/-1!important;min-width:0}
 #bkParents .bk-grid>:nth-child(5){grid-column:1!important}
 #bkParents .bk-grid>:nth-child(6){grid-column:2!important}
-.bk-contact{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
-.bk-contact>*{flex-direction:column;align-items:flex-start!important;gap:8px!important;padding:14px!important;min-width:0;font-size:14px!important}
 .fcols{grid-template-columns:1fr 1fr!important;gap:28px 20px!important;padding:44px 0 28px!important}
 .fcols>:first-child,.fcols>:last-child{grid-column:1/-1}
 footer{padding-bottom:84px!important}
@@ -70,17 +68,7 @@ footer{padding-bottom:84px!important}
 #bkParents .bk-grid>:nth-child(5) input,#bkParents .bk-grid>:nth-child(6) input{padding-left:14px!important;padding-right:10px!important}
 body:has(form :focus) .sbar,body:has(form :focus) .wa,body:has(form :focus) .cl{opacity:0;pointer-events:none}
 }
-.bk-contact>a,.bk-contact>div{flex-wrap:wrap;overflow:hidden;align-content:flex-start}
-.bk-contact>*::before{content:"";flex:0 0 calc(100% + 32px);height:150px;margin:-16px -16px 2px;background:#f3e3d6 center/cover no-repeat}
-.bk-contact>*>div{flex:1;min-width:0}
-.bk-contact>:nth-child(1)::before{background-image:url(images/robots/cute-call.jpg);background-position:50% 50%}
-.bk-contact>:nth-child(2)::before{background-image:url(images/robots/cute-chat.jpg);background-position:50% 50%}
-.bk-contact>:nth-child(3)::before{background-image:url(images/robots/cute-visit.jpg);background-position:42% 50%}
-.bk-contact>:nth-child(4)::before{background-image:url(images/robots/cute-hours.jpg);background-position:50% 50%}
 @media (max-width:720px){
-.bk-contact>*{flex-wrap:nowrap!important}
-.bk-contact>*::before{flex:none;width:calc(100% + 28px);height:104px;margin:-14px -14px 2px}
-.bk-contact>*>div{flex:none;width:100%}
 }
 /* collage-cutouts */
 .hs-collage .cut img.cutout{object-fit:contain;padding:10px;box-sizing:border-box}
@@ -163,3 +151,20 @@ body:has(form :focus) .sbar,body:has(form :focus) .wa,body:has(form :focus) .cl{
 .hs-online .tile-ic svg{width:24px;height:24px}
 .bom .art{height:280px}
 .bom .art .badge svg{width:14px!important;height:14px!important;flex:none}
+
+/* contact-bar */
+.bk-contact{gap:0;overflow:hidden;border-radius:28px;background:var(--surface);border:1px solid var(--line);box-shadow:0 24px 50px -30px rgba(90,40,10,.45)}
+.bk-contact>a,.bk-contact>div{gap:18px;align-items:flex-start;padding:30px 26px;border:0;border-radius:0;background:none;box-shadow:none;transition:background .25s}
+.bk-contact>*+*{border-left:1px solid var(--line)!important}
+.bk-contact>a:hover{transform:none;background:var(--brand-soft)}
+.bk-contact .tile-ic{width:54px;height:54px;border-radius:17px;color:#fff!important;background:linear-gradient(135deg,#ff9a3d,#ff5a3c)!important}
+.bk-contact .tile-ic svg{width:25px;height:25px}
+.bk-contact>:nth-child(2) .tile-ic{background:linear-gradient(135deg,#34d977,#12a150)!important}
+.bk-contact>:nth-child(3) .tile-ic{background:linear-gradient(135deg,#ff7a8a,#e11d48)!important}
+.bk-contact>:nth-child(4) .tile-ic{background:linear-gradient(135deg,#ffc94a,#f08c00)!important}
+.bk-contact>*>div{flex:1;min-width:0}
+.bk-contact b{display:block;margin-top:3px;font-size:16.5px;line-height:1.4}
+.bk-contact em{display:inline-block;margin-top:9px;font:700 14px var(--font-b);color:var(--brand)}
+.bk-contact em::after{content:" \2192"}
+@media (max-width:1080px){.bk-contact{grid-template-columns:1fr 1fr!important}.bk-contact>:nth-child(3){border-left:0!important}.bk-contact>:nth-child(n+3){border-top:1px solid var(--line)!important}}
+@media (max-width:720px){.bk-contact{grid-template-columns:1fr!important;border-radius:22px}.bk-contact>a,.bk-contact>div{padding:16px 18px;gap:15px;align-items:center}.bk-contact>*+*{border-left:0!important;border-top:1px solid var(--line)!important}.bk-contact .tile-ic{width:48px;height:48px;border-radius:15px}.bk-contact b{font-size:15.5px}.bk-contact em{margin-top:4px;font-size:13.5px}}
