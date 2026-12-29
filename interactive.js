@@ -76,8 +76,8 @@
     [].forEach.call(document.querySelectorAll('section,footer'), function (s) { if (!s.querySelector('section')) eye.observe(s); });
   }
   function rest() { root.classList.add('tb-idle'); }
-  function wake() { root.classList.remove('tb-idle'); clearTimeout(timer); timer = setTimeout(rest, 30000); }
-  ['mousemove', 'scroll', 'touchstart', 'keydown', 'focus'].forEach(function (e) { addEventListener(e, wake, { passive: true }); });
+  function wake() { root.classList.remove('tb-idle'); clearTimeout(timer); timer = setTimeout(rest, 8000); }
+  ['mousemove', 'scroll', 'touchstart', 'keydown', 'focus'].forEach(function (e) { addEventListener(e, wake, { passive: true, capture: true }); });
   addEventListener('blur', rest);
   wake();
 })();
@@ -90,4 +90,36 @@
     });
   }
   fit(); addEventListener('load', fit); addEventListener('resize', fit);
+})();
+
+/* Calm page: skip the heavy effects that follow the mouse (the robot's eyes still do) */
+(function () {
+  var last = 0, small = function (e) { return !e.buttons && e.pointerType !== 'touch'; };
+  addEventListener('pointermove', function (e) { if (small(e)) e.stopImmediatePropagation(); }, true);
+  addEventListener('mousemove', function (e) {
+    if (!small(e)) return;
+    if (scrollY > 900 || e.timeStamp - last < 90) e.stopImmediatePropagation(); else last = e.timeStamp;
+  }, true);
+})();
+
+/* Run the endless animations together at 20 frames a second instead of 60 */
+(function () {
+  if (!document.getAnimations || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var list = [], root = document.documentElement, STEP = 50, n = 0;
+  function scan() {
+    list = document.getAnimations().filter(function (a) {
+      var t = a.effect && a.effect.getTiming && a.effect.getTiming();
+      return a.animationName && t && t.iterations === Infinity && a.effect.target;
+    });
+    list.forEach(function (a) { if (a.playState === 'running') a.pause(); });
+  }
+  setInterval(function () {
+    if (document.hidden || root.classList.contains('tb-idle')) return;
+    if (n++ % 20 === 0) scan();
+    list.forEach(function (a) {
+      var el = a.effect.target;
+      if (el.closest('.tb-rest') || (el.classList.contains('sp-track') && el.parentNode.matches(':hover'))) return;
+      a.currentTime = (a.currentTime || 0) + STEP;
+    });
+  }, STEP);
 })();

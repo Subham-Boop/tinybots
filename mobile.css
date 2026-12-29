@@ -255,3 +255,11 @@ section.dark:not(.phero){padding-top:64px!important;padding-bottom:64px!importan
 html[data-theme="dark"] .header-in{background:rgba(18,10,5,.97)!important}
 .ul-car{left:0!important;filter:none!important;animation-name:ulgo!important}
 @keyframes ulgo{0%{transform:translateX(-.6em);opacity:0}4%,92%{opacity:1}100%{transform:translateX(var(--run,7em));opacity:0}}
+
+/* calm-page */
+body{background-image:url(images/brand/grid-light.webp)!important;background-size:1200px 1800px!important;background-position:center top!important}
+.dark,.phero,.announce{background-image:url(images/brand/grid-dark.webp),radial-gradient(ellipse at 50% 0%,#4a230c,#2a160b 70%)!important;background-size:1200px 1800px,100% 100%!important;background-position:center top,0 0!important}
+html[data-theme="dark"] body{background-image:url(images/brand/grid-night.webp)!important}
+.spot,.glare{display:none!important}
+.tilt{will-change:auto!important}
+.sp-track{will-change:transform}
