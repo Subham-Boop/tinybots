@@ -263,3 +263,6 @@ html[data-theme="dark"] body{background-image:url(images/brand/grid-night.webp)!
 .spot,.glare{display:none!important}
 .tilt{will-change:auto!important}
 .sp-track{will-change:transform}
+
+/* no-lights */
+.rail,.spot,.glare,.livewire,.spark{display:none!important}
