@@ -131,3 +131,11 @@
     });
   }, STEP);
 })();
+
+/* Remember if the visitor is a parent or a school, so the right brochure link shows on every page */
+(function () {
+  var page = location.pathname.split('/').pop().replace('.html', ''), who = '';
+  if (document.querySelector('.aud')) return;
+  try { who = localStorage.getItem('tb-aud') || ''; } catch (e) {}
+  if (page === 'labs' || (page !== 'schools' && who === 'parents')) document.documentElement.classList.add('aud-p');
+})();

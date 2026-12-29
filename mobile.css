@@ -308,3 +308,7 @@ html[data-theme="dark"] .cb-trio figcaption{color:#fff!important}
 .pd-face img{object-fit:contain}
 .ph:hover .art,.sp-card:hover img,.hs-ec:hover .ec-ph img,.cb-trio figure:hover img,.cb-photo:hover img,.step:hover .ic-ph,.b:hover>.ic-ph,.hs-dc:hover>.ic-ph,.ph-get:hover>.ic-ph,.ph-wy:hover>.ic-ph{transform:none!important}
 @media (max-width:720px){.sp-card{height:calc((80vw - 10px)*.75 + 10px)}.cb-trio figcaption{font-size:14px!important}.cb-trio figure{gap:12px}}
+
+/* two-audiences: the school brochure shows to schools, workshop details show to parents */
+[data-for="parents"],html.aud-p [data-for="schools"]{display:none!important}
+html.aud-p [data-for="parents"]{display:block!important}
