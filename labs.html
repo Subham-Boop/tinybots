@@ -1553,7 +1553,7 @@ img,svg,video{max-width:100%}
   <script>(function(){var t=document.querySelector(".sp-track");[].slice.call(t.children).forEach(function(c){var k=c.cloneNode(true);k.className+=" sp-dup";k.setAttribute("aria-hidden","true");t.appendChild(k)})})()</script>
 </section>
 <section id="faq" >
-  <div class="wrap faq">
+  <div class="wrap faq qb">
     <div class="reveal">
       <span class="eyebrow"><span class="dot"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>Ask Us</span>
       <h2 class="h2">Questions <span class="grad">parents ask.</span></h2>
@@ -1815,9 +1815,7 @@ function quiz(){ const el=$('#quiz');
 quiz();
 
 /* ===== FAQ ===== */
-$('#faqL').innerHTML=FAQ.map(([q,a],i)=>`<div class="acc ${i===0?'open':''}"><button class="acc-b" aria-expanded="${i===0}" aria-controls="fq${i}">${q}<span class="acc-ic">${I('x','i-sm')}</span></button><div class="acc-p" id="fq${i}" role="region"><div><p>${a}</p></div></div></div>`).join('');
-$$('#faqL .acc-ic').forEach(e=>e.innerHTML=`<svg class="i i-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>`);
-$('#faqL').addEventListener('click',e=>{ const b=e.target.closest('.acc-b'); if(!b) return; const it=b.parentElement,o=!it.classList.contains('open'); $$('.acc').forEach(a=>{a.classList.remove('open');$('.acc-b',a).setAttribute('aria-expanded',false)}); if(o){it.classList.add('open');b.setAttribute('aria-expanded',true);} });
+$('#faqL').innerHTML='<div class="qb-notes">'+FAQ.map(([q,a],i)=>`<article class="qb-n"><i>${i+1}</i><h3>${q}</h3><p>${a}</p></article>`).join('')+'<a class="qb-n qb-ask" href="https://wa.me/919022323460?text=Hi%20TinyBots%2C%20I%20have%20a%20question%20about%20your%20workshops." target="_blank" rel="noopener"><i>?</i><h3>Your question is not here?</h3><p>Send it to us on WhatsApp and we will help you.</p><em>Ask on WhatsApp</em></a></div>';
 
 /* ===== FORMS ===== */
 /* ===== BOOKING FORM (parents / partnership) ===== */
