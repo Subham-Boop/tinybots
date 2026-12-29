@@ -141,3 +141,8 @@ body:has(form :focus) .sbar,body:has(form :focus) .wa,body:has(form :focus) .cl{
 .sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .sp-grid .sp-card{width:auto;height:auto;aspect-ratio:4/3;margin:0}
 @media (max-width:720px){.sp-grid{grid-template-columns:1fr 1fr;gap:12px}.sp-grid .sp-card{border-width:3px;border-radius:16px}.sp-grid .sp-card span{font-size:12.5px;padding:26px 10px 9px}}
+
+/* spectrum-photos */
+.sp-art:has(.sol-photo){height:210px;overflow:hidden}
+.sp-art:has(.sol-photo)>svg{display:none}
+.hs-spec li:hover .sol-photo{transform:scale(1.05)}
