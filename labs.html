@@ -1761,7 +1761,7 @@ showBuild(0);
 /* ===== PLANS ===== */
 let mode='weekend';
 function renderPlans(){ $('#plans').innerHTML=PLANS.map(p=>`<article class="plan card ${p.pop?'pop':''}">${p.pop?`<span class="badge ribbon" style="background:var(--grad);color:#fff">${I('star','i-sm i-fill')} Most popular</span>`:''}
-  <span class="tile-ic ${p.tone}" ${p.pop?'style="background:rgba(255,107,44,.15)!important;color:#ff8a3d"':''}>${I(p.ic,'i-lg')}</span>
+  <img class="ic-ph" src="images/closeups/${({'Little Makers':'balloon','Bot Builders':'carwire','Young Engineers':'gripper'})[p.name]}.webp" alt="A project from ${p.name}" loading="lazy">
   <h3>${p.name}</h3><div class="sub">${p.age} · ${p.sub}</div>
   <div class="price"><span class="${p.pop?'':'muted'}" style="font-size:14px;${p.pop?'color:var(--on-dark)':''}">from</span><b>₹ ____</b></div>
   <div class="meta"><div>${I('calendar','i-sm')} ${p.sched[mode][0]} · ${p.sched[mode][1]}</div><div>${I('clock','i-sm')} Next batch starts ${p.next}</div><div style="color:${p.pop?'#fda4af':'#be123c'}">${I('zap','i-sm')} ${p.seats} seats left</div></div>
