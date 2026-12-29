@@ -146,3 +146,20 @@ body:has(form :focus) .sbar,body:has(form :focus) .wa,body:has(form :focus) .cl{
 .sp-art:has(.sol-photo){height:210px;overflow:hidden}
 .sp-art:has(.sol-photo)>svg{display:none}
 .hs-spec li:hover .sol-photo{transform:scale(1.05)}
+
+/* unique-photos */
+.ph-bi{aspect-ratio:1/1}
+.ph-bi img[src*="-cut."]{object-fit:contain;padding:26px;box-sizing:border-box;filter:drop-shadow(0 16px 12px rgba(60,25,5,.28))}
+.ph-build:nth-child(1) .ph-bi{background:radial-gradient(circle at 50% 40%,#f1fbff,#a9dcf0)}
+.ph-build:nth-child(2) .ph-bi{background:radial-gradient(circle at 50% 40%,#fffbe8,#ffe08a)}
+.ph-build:nth-child(3) .ph-bi{background:radial-gradient(circle at 50% 40%,#fff6ec,#ffc999)}
+.gl-chips,.gl-count{display:none}
+@media (min-width:821px){.gl-grid{columns:3 260px}}
+.bom .art img{object-position:center 78%}
+.photo-inset img:not(.cutout){object-position:center 72%}
+.bom .art{position:relative;overflow:hidden}
+.bom .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+.bom .art .badge{width:max-content;max-width:none;white-space:nowrap}
+.hs-online .tile-ic svg{width:24px;height:24px}
+.bom .art{height:280px}
+.bom .art .badge svg{width:14px!important;height:14px!important;flex:none}
