@@ -76,8 +76,14 @@
     [].forEach.call(document.querySelectorAll('section,footer'), function (s) { if (!s.querySelector('section')) eye.observe(s); });
   }
   function rest() { root.classList.add('tb-idle'); }
-  function wake() { root.classList.remove('tb-idle'); clearTimeout(timer); timer = setTimeout(rest, 8000); }
-  ['mousemove', 'scroll', 'touchstart', 'keydown', 'focus'].forEach(function (e) { addEventListener(e, wake, { passive: true, capture: true }); });
+  function wake() { root.classList.remove('tb-idle'); clearTimeout(timer); timer = setTimeout(rest, 4000); }
+  /* quiet-page: moving the mouse no longer restarts the animations, and scrolling pauses them */
+  var moving;
+  addEventListener('scroll', function () {
+    if (!moving) root.classList.add('tb-move');
+    clearTimeout(moving); moving = setTimeout(function () { moving = 0; root.classList.remove('tb-move'); }, 180);
+  }, { passive: true });
+  ['scroll', 'touchstart', 'keydown', 'focus'].forEach(function (e) { addEventListener(e, wake, { passive: true, capture: true }); });
   addEventListener('blur', rest);
   wake();
 })();
@@ -114,7 +120,7 @@
     list.forEach(function (a) { if (a.playState === 'running') a.pause(); });
   }
   setInterval(function () {
-    if (document.hidden || root.classList.contains('tb-idle')) return;
+    if (document.hidden || root.classList.contains('tb-idle') || root.classList.contains('tb-move')) return;
     if (n++ % 20 === 0) scan();
     list.forEach(function (a) {
       var el = a.effect.target;

@@ -266,3 +266,14 @@ html[data-theme="dark"] body{background-image:url(images/brand/grid-night.webp)!
 
 /* no-lights */
 .rail,.spot,.glare,.livewire,.spark{display:none!important}
+
+/* quiet-page */
+body,html[data-theme="dark"] body{background-image:none!important}
+.dark,.phero,.announce{background-image:radial-gradient(ellipse at 50% 0%,#4a230c,#2a160b 70%)!important;background-size:100% 100%!important;background-position:0 0!important}
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.header-in{background:#fffaf4!important}
+html[data-theme="dark"] .header-in{background:#1d1009!important}
+.reveal,.stagger>*,.wr .wi{opacity:1!important;transform:none!important;transition:none!important}
+.stage .lights span{filter:none!important;border-radius:0!important;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
+.tb-move body *{transition:none!important}
+.tb-move main,.tb-move section{pointer-events:none!important}
