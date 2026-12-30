@@ -1700,10 +1700,8 @@ const GAL=[
  {c:"science",bg:"#2a1a10",img:"images/workshops/motor-battery.webp",t:"Running a motor from a battery",d:"Electric circuits"},
  {c:"events",s:"big",bg:"#2a1a10",img:"images/moments/certificates.webp",t:"Workshop certificates, proudly earned",d:"Workshop day"},
  {c:"events",s:"big",bg:"#2a1a10",img:"images/moments/science-show.webp",t:"A live science show for the whole school",d:"School visit"},
- {c:"events",bg:"#2a1a10",img:"images/moments/kit-event.webp",t:"Building kits together at a live event",d:"Kids activity"},
- {c:"events",bg:"#2a1a10",img:"images/moments/balloon-race.webp",t:"Balloon car race day",d:"Workshop day"},
- {c:"events",bg:"#2a1a10",img:"images/workshops/boat-launch.webp",t:"Launching model boats",d:"School workshop"},
- {c:"events",bg:"#2a1a10",img:"images/moments/bootcamp.webp",t:"Showing projects at the Diwali bootcamp",d:"Bootcamp"},
+ {c:"events",s:"big",bg:"#2a1a10",img:"images/moments/kit-event.webp",t:"Building kits together at a live event",d:"Kids activity"},
+ {c:"events",s:"big",bg:"#2a1a10",img:"images/moments/bootcamp.webp",t:"Showing projects at the Diwali bootcamp",d:"Bootcamp"},
  {c:"videos",s:"big",bg:"#1d140d",img:"images/full/video-centre-gripper.webp",t:"Testing her robotic gripper",d:"0:21 video · opens on Google Maps",v:"0:21",href:GMAPS},
  {c:"videos",s:"big",bg:"#1d140d",img:"images/full/video-students-session.webp",t:"Students at a TinyBots session",d:"0:15 video · opens on Google Maps",v:"0:15",href:GMAPS},
 ];
@@ -1782,7 +1780,7 @@ renderPlans();
 
 /* ===== GALLERY ===== */
 $('#gal').innerHTML=GAL.map((g,i)=>`<button class="ph ${g.s||''}" data-c="${g.c}" data-i="${i}" aria-label="Open: ${g.t}"><span class="art" style="background:${g.bg}">${g.img?`<img${g.cut?' class="cutout"':''} src="${g.img}" alt="${g.t}" loading="lazy" style="object-position:${g.pos||'center'}">`:SCENES[g.sc]}</span><span class="ov"></span><span class="cap"><span><b>${g.t}</b><small>${g.d}</small></span>${g.v?`<span class="vbadge">${I('play','i-sm i-fill')} ${g.v}</span>`:''}</span></button>`).join('');
-[['robots','Robots','Robot cars, grippers and coding'],['science','Science','Solar energy, circuits and electronics'],['events','Events','Workshops, races and school visits'],['videos','Videos','Short clips from our centre']].forEach(([c,t,d])=>{ const L=$$('#gal .ph').filter(x=>x.dataset.c===c); if(L[0]) L[0].insertAdjacentHTML('beforebegin',`<div class="gal-h" data-c="${c}"><h3>${t}</h3><p>${d}</p><span>${L.length} ${c==='videos'?'videos':'photos'}</span></div>`); });
+[['robots','Robots','Robot cars, grippers and coding'],['science','Science','Solar energy, circuits and electronics'],['events','Events','Workshops, live shows and school visits'],['videos','Videos','Short clips from our centre']].forEach(([c,t,d])=>{ const L=$$('#gal .ph').filter(x=>x.dataset.c===c); if(L[0]) L[0].insertAdjacentHTML('beforebegin',`<div class="gal-h" data-c="${c}"><h3>${t}</h3><p>${d}</p><span>${L.length} ${c==='videos'?'videos':'photos'}</span></div>`); });
 $('#filters').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; $$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b)); const f=b.dataset.f; $$('.ph,.gal-h').forEach(t=>{ const s=f==='all'||t.dataset.c===f; t.classList.toggle('hidden',!s); if(s&&!reduce) t.animate([{opacity:0,transform:'scale(.95)'},{opacity:1,transform:'none'}],{duration:400,easing:'cubic-bezier(.22,1,.36,1)'}); }); });
 let lbI=0; const lb=$('#lb');
 const visI=()=>$$('.ph:not(.hidden)').map(t=>+t.dataset.i).filter(i=>!GAL[i].href);
