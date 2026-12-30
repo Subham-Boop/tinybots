@@ -544,3 +544,18 @@ html[data-theme="dark"] .cr-m a{color:#ffa86b}
 .hs-collage .cut img.cutout{background:none!important}
 .hs-collage .c2.cut img.cutout{padding:6px 2px 6px 15%!important}
 .hs-collage .cut:hover img,.hs-collage .cut:focus-visible img,.hs-collage .cut.up img{filter:none!important}
+
+/* parents-match: the parents view shows the same full photos and 3D projects as the schools view */
+.ph-get>.ic-ph{height:auto!important;aspect-ratio:4/3!important}
+.ph-get:hover>.ic-ph{transform:none!important}
+.ph-bi img[src*="-studio"],.ph-bi img[src*="-card"]{object-fit:contain;padding:22px;box-sizing:border-box}
+.pe{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pe figure{position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#f3e3d6;box-shadow:var(--sh-md)}
+.pe .pe-big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.pe img{width:100%;height:100%;object-fit:cover;display:block}
+.pe figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;color:#fff;background:linear-gradient(transparent,rgba(20,8,0,.8))}
+.pe figcaption b{display:block;font:700 15px/1.3 var(--font-d)}
+.pe figcaption span{font-size:13px;opacity:.92}
+.pe .pe-big b{font-size:21px}.pe .pe-big span{font-size:15px}
+@media (max-width:1080px){.pe{grid-template-columns:1fr 1fr}.pe .pe-big{grid-row:auto;aspect-ratio:4/3}}
+@media (max-width:720px){.pe{gap:10px}.pe figure{border-radius:16px}.pe figcaption{padding:22px 11px 8px}.pe figcaption b{font-size:13px}.pe figcaption span{display:none}.pe .pe-big b{font-size:16px}}
