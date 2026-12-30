@@ -438,3 +438,6 @@ html.aud-p [data-for="parents"]{display:block!important}
 @media (min-width:1081px) and (max-width:1279px){.bk-contact{grid-template-columns:1fr 1fr!important}.bk-contact>:nth-child(3){border-left:0!important}.bk-contact>:nth-child(n+3){border-top:1px solid var(--line)!important}}
 /* photo-strip: keeps moving while the visitor is still, scrolling or pointing at it; rests only off screen */
 .tb-idle section:not(.tb-rest) .sp-track{animation-play-state:running!important}
+/* events-seven: four large photos, then three smaller ones, so no row is left half empty */
+@media (min-width:721px){.gal .ph[data-c="events"]{grid-column:span 3!important}.gal .ph[data-c="events"]:nth-last-child(-n+3 of .ph[data-c="events"]){grid-column:span 2!important}}
+@media (max-width:720px){.gal .gal-h[data-c="events"]+.ph{grid-column:1/-1!important}}
