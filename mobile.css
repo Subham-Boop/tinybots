@@ -339,3 +339,6 @@ html.aud-p [data-for="parents"]{display:block!important}
 .gal .ph[data-c="videos"]{grid-column:span 3!important}
 .gal .ph .cap b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 @media (max-width:720px){.gal .ph{grid-column:span 3!important}.gal .ph[data-c="videos"],.gal .ph[data-c="robots"]:nth-child(2){grid-column:1/-1!important}.gal .ph .cap b{white-space:normal;font-size:13.5px}.gal .ph .cap small{display:none}}
+
+/* gallery-videos: two large videos, then three smaller ones */
+@media (min-width:721px){.gal .ph.vs[data-c="videos"]{grid-column:span 2!important}}

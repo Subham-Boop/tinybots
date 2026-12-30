@@ -1717,8 +1717,11 @@ const GAL=[
  {c:"events",bg:"#2a1a10",img:"images/moments/science-park-session.webp",th:"images/thumbs/science-park-session.webp",t:"Workshop at Pimpri Chinchwad Science Park",d:"Hands-on session"},
  {c:"events",bg:"#2a1a10",img:"images/moments/kit-event.webp",t:"Building kits together at a live event",d:"Kids activity"},
  {c:"events",bg:"#2a1a10",img:"images/moments/bootcamp.webp",t:"Showing projects at the Diwali bootcamp",d:"Bootcamp"},
- {c:"videos",bg:"#1d140d",img:"images/full/video-centre-gripper.webp",th:"images/thumbs/video-centre-gripper.webp",t:"Testing her robotic gripper",d:"0:21 video · opens on Google Maps",v:"0:21",href:GMAPS},
- {c:"videos",bg:"#1d140d",img:"images/full/video-students-session.webp",th:"images/thumbs/video-students-session.webp",t:"Students at a TinyBots session",d:"0:15 video · opens on Google Maps",v:"0:15",href:GMAPS},
+ {c:"videos",bg:"#1d140d",img:"images/thumbs/lift-model.webp",t:"Working their hydraulic lifts",d:"Hydraulics",v:"0:31",mp4:"videos/lift-model.mp4"},
+ {c:"videos",bg:"#1d140d",img:"images/thumbs/drill-machine.webp",t:"Using the drill machine",d:"Workshop tools",v:"0:27",mp4:"videos/drill-machine.mp4"},
+ {c:"videos",s:"vs",bg:"#1d140d",img:"images/thumbs/balloon-car.webp",t:"Launching a balloon car",d:"Air power",v:"0:08",mp4:"videos/balloon-car.mp4"},
+ {c:"videos",s:"vs",bg:"#1d140d",img:"images/full/video-centre-gripper.webp",th:"images/thumbs/video-centre-gripper.webp",t:"Testing her robotic gripper",d:"0:21 video · opens on Google Maps",v:"0:21",href:GMAPS},
+ {c:"videos",s:"vs",bg:"#1d140d",img:"images/full/video-students-session.webp",th:"images/thumbs/video-students-session.webp",t:"Students at a TinyBots session",d:"0:15 video · opens on Google Maps",v:"0:15",href:GMAPS},
 ];
 const AVC=["#ff8a3d","#5b4cf0","#0fb59f","#f43f5e","#3b82f6","#16a34a"];
 const REV={parents:[],kids:[],schools:[]};
@@ -1794,14 +1797,14 @@ $('#seg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!
 renderPlans();
 
 /* ===== GALLERY ===== */
-$('#gal').innerHTML=GAL.map((g,i)=>`<button class="ph ${g.s||''}" data-c="${g.c}" data-i="${i}" aria-label="Open: ${g.t}"><span class="art" style="background:${g.bg}">${g.img?`<img${g.cut?' class="cutout"':''} src="${g.th||g.img}" alt="${g.t}" loading="lazy" style="object-position:${g.pos||'center'}">`:SCENES[g.sc]}</span><span class="ov"></span><span class="cap"><span><b>${g.t}</b><small>${g.d}</small></span>${g.v?`<span class="vbadge">${I('play','i-sm i-fill')} ${g.v}</span>`:''}</span></button>`).join('');
-[['robots','Robots','Robot cars and grippers'],['science','Science','Solar energy, circuits and coding'],['events','Events','Workshops, live shows and school visits'],['videos','Videos','Short clips from our centre']].forEach(([c,t,d])=>{ const L=$$('#gal .ph').filter(x=>x.dataset.c===c); if(L[0]) L[0].insertAdjacentHTML('beforebegin',`<div class="gal-h" data-c="${c}"><h3>${t}</h3><p>${d}</p><span>${L.length} ${c==='videos'?'videos':'photos'}</span></div>`); });
+$('#gal').innerHTML=GAL.map((g,i)=>`<button class="ph ${g.s||''}" data-c="${g.c}" data-i="${i}"${g.mp4?` data-mp4="${g.mp4}" data-title="${g.t}"`:""} aria-label="${g.v?"Play":"Open"}: ${g.t}"><span class="art" style="background:${g.bg}">${g.img?`<img${g.cut?' class="cutout"':''} src="${g.th||g.img}" alt="${g.t}" loading="lazy" style="object-position:${g.pos||'center'}">`:SCENES[g.sc]}</span><span class="ov"></span><span class="cap"><span><b>${g.t}</b><small>${g.d}</small></span>${g.v?`<span class="vbadge">${I('play','i-sm i-fill')} ${g.v}</span>`:''}</span></button>`).join('');
+[['robots','Robots','Robot cars and grippers'],['science','Science','Solar energy, circuits and coding'],['events','Events','Workshops, live shows and school visits'],['videos','Videos','See our students in action']].forEach(([c,t,d])=>{ const L=$$('#gal .ph').filter(x=>x.dataset.c===c); if(L[0]) L[0].insertAdjacentHTML('beforebegin',`<div class="gal-h" data-c="${c}"><h3>${t}</h3><p>${d}</p><span>${L.length} ${c==='videos'?'videos':'photos'}</span></div>`); });
 $('#filters').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; $$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b)); const f=b.dataset.f; $$('.ph,.gal-h').forEach(t=>{ const s=f==='all'||t.dataset.c===f; t.classList.toggle('hidden',!s); if(s&&!reduce) t.animate([{opacity:0,transform:'scale(.95)'},{opacity:1,transform:'none'}],{duration:400,easing:'cubic-bezier(.22,1,.36,1)'}); }); });
 let lbI=0; const lb=$('#lb');
-const visI=()=>$$('.ph:not(.hidden)').map(t=>+t.dataset.i).filter(i=>!GAL[i].href);
+const visI=()=>$$('.ph:not(.hidden)').map(t=>+t.dataset.i).filter(i=>!GAL[i].href&&!GAL[i].mp4);
 function lbShow(i){ lbI=i; const g=GAL[i]; $('#lbS').style.background=g.bg; $('#lbS').innerHTML=(g.img?`<img${g.cut?' class="cutout"':''} src="${g.img}" alt="${g.t}">`:SCENES[g.sc])+`<span class="lb-cap">${g.t} · <span style="opacity:.7">${g.d}</span></span>`; }
 const lbStep=d=>{ const v=visI(),p=v.indexOf(lbI); lbShow(v[(p+d+v.length)%v.length]); };
-$('#gal').addEventListener('click',e=>{ const t=e.target.closest('.ph'); if(!t) return; const gg=GAL[+t.dataset.i]; if(gg.href){ window.open(gg.href,'_blank','noopener'); return; } lbShow(+t.dataset.i); lb.classList.add('open'); $('#lbX').focus(); });
+$('#gal').addEventListener('click',e=>{ const t=e.target.closest('.ph'); if(!t) return; const gg=GAL[+t.dataset.i]; if(gg.mp4) return; if(gg.href){ window.open(gg.href,'_blank','noopener'); return; } lbShow(+t.dataset.i); lb.classList.add('open'); $('#lbX').focus(); });
 $('#lbX').onclick=()=>lb.classList.remove('open'); $('#lbP').onclick=()=>lbStep(-1); $('#lbN').onclick=()=>lbStep(1); lb.addEventListener('click',e=>{ if(e.target===lb) lb.classList.remove('open'); });
 let tx=0; lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true}); lb.addEventListener('touchend',e=>{ const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>50) lbStep(d<0?1:-1); });
 
