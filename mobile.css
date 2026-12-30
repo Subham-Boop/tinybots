@@ -478,3 +478,6 @@ html[data-theme="dark"] .cr-m a{color:#ffa86b}
 @media (max-width:900px){.cr-hero,.cr-ag{grid-template-columns:1fr;gap:32px}}
 @media (max-width:520px){.cr-g{grid-template-columns:1fr}.cr-apply .g2{grid-template-columns:1fr;gap:0}}
 @media (min-width:1001px) and (max-width:1180px){.menu{margin:0 4px!important}.menu>li>a{padding-inline:8px!important;font-size:14px!important}}
+/* footer-four: about, workshops, explore and support, without the newsletter */
+@media (min-width:1001px){.fcols{grid-template-columns:1.9fr 1fr 1fr 1.2fr!important}}
+@media (min-width:721px) and (max-width:1000px){.fcols{grid-template-columns:1fr 1fr 1fr!important}.fcols>:first-child{grid-column:1/-1}.fcols>:first-child p{max-width:56ch!important}}
