@@ -342,3 +342,50 @@ html.aud-p [data-for="parents"]{display:block!important}
 
 /* gallery-videos: two large videos, then three smaller ones */
 @media (min-width:721px){.gal .ph.vs[data-c="videos"]{grid-column:span 2!important}}
+
+/* float-buttons: clear space between the Sparky and WhatsApp buttons, same size and lined up */
+@media (min-width:721px){.wa{align-items:flex-end}.wa .fab{padding:0 16px;gap:0;transition:gap .35s var(--ease)}.wa .fab svg{flex:none}.wa .fab:hover{gap:10px}}
+@media (min-width:821px){.cl{bottom:102px!important}.cl .bdg{left:33px;top:6px}.chat{bottom:176px!important;height:min(600px,calc(100vh - 300px))!important}}
+
+/* invention-mail: the letter-and-envelope card in the Tinker Zone */
+.inv{position:relative;border-radius:var(--r-lg);overflow:hidden;color:#fff;display:grid;grid-template-columns:1fr 1.05fr;gap:32px;padding:50px 52px 0;background-color:#ff4a5e;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(155deg,#ff8a3d,#ff4a5e 55%,#c0266d);background-size:26px 26px,26px 26px,auto}
+.inv-l{padding-bottom:46px;align-self:center;position:relative;z-index:2}
+.inv-b{background:rgba(255,255,255,.16)!important;color:#fff!important}
+.inv h3{font:800 clamp(29px,3.1vw,42px)/1.14 var(--font-d);letter-spacing:-.025em;margin:18px 0 14px;color:#fff;text-wrap:balance}
+.inv h3 span{color:#4a0d1f}
+.inv-l p{font-size:16.5px;line-height:1.6;color:#fff;max-width:46ch;margin:0}
+.inv-go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:26px 0 14px}
+.inv-go .btn{border:0!important;background:#fff!important;color:#1f1208!important}
+.inv-wa{color:#fff;font:600 15px var(--font-d);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5);padding:8px 0}
+.inv-wa[hidden]{display:none}
+.inv-wa:hover{text-decoration-color:#fff}
+.inv-l .inv-s{font-size:14px;color:#fff;min-height:23px}
+.inv-l .inv-s.on{font-weight:700}
+.inv-r{position:relative;min-height:400px}
+.inv-env{position:absolute;left:0;right:0;bottom:-26px;height:400px;max-width:520px;margin:auto}
+.inv-back{position:absolute;left:0;right:0;bottom:0;height:214px;background:#e9c89b;border-radius:14px}
+.inv-paper{position:absolute;left:7%;right:7%;bottom:92px;height:292px;padding:22px 26px;border-radius:8px;transform:rotate(-1.6deg);background:#fffdf7;box-shadow:0 18px 34px -16px rgba(80,8,30,.6);color:#2b1a10;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.inv:hover .inv-paper,.inv:focus-within .inv-paper{transform:translateY(-10px) rotate(-.6deg)}
+.inv-dear{display:block;font:800 20px var(--font-d);margin-bottom:10px;color:#2b1a10}
+.inv-paper label{display:block;font:600 14px var(--font-b);color:#6d5646}
+.inv-paper input{width:100%;height:44px;padding:0 2px;margin:0 0 10px;border:0;border-bottom:2px dashed #e0a883;border-radius:0;background:none!important;color:#a81b56!important;font:700 19px var(--font-d);outline:0}
+.inv-paper input::placeholder{color:#766789!important;opacity:1;font-weight:500}
+.inv-paper input:focus{border-bottom:2px solid #ff6b2c;background:#fff4ea!important}
+.inv-draw{position:absolute;right:18px;top:8px;width:74px;height:74px;fill:none;stroke:#ff6b2c;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transform:rotate(7deg)}
+.inv-draw path{stroke-dasharray:420}
+.inv.in .inv-draw path{animation:invdraw 2.4s .5s ease both}
+@keyframes invdraw{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+.inv-front{position:absolute;left:0;right:0;bottom:0;height:150px;border-radius:0 0 14px 14px;background:#f8dfba;border-bottom:26px solid #f8dfba;pointer-events:none;color:#2b1a10}
+.inv-front::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:repeating-linear-gradient(115deg,#ff4a5e 0 18px,#f8dfba 18px 30px,#ff8a3d 30px 48px,#f8dfba 48px 60px)}
+.inv-to{position:absolute;left:28px;top:34px;font:700 17px/1.6 var(--font-d)}
+.inv-stamp{position:absolute;right:24px;top:26px;width:66px;height:76px;display:grid;place-items:center;background:linear-gradient(155deg,#ff5a55,#c0266d);outline:3px dotted #f8dfba;outline-offset:-2px;color:#fff;transform:rotate(3deg)}
+.inv-stamp svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.inv-post{position:absolute;right:66px;top:32px;width:118px;fill:none;stroke:#5a3b27;stroke-width:2;opacity:.6;transform:rotate(-8deg)}
+.inv.sent .inv-post{animation:invpost .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes invpost{from{transform:rotate(-8deg) scale(2.1);opacity:0}}
+.inv-fly{display:none}
+@media (min-width:1081px){.inv-fly{display:block;position:absolute;left:-190px;top:-34px;width:210px;overflow:visible;fill:none;stroke:#fff;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}.inv-fly>path{stroke-dasharray:3 9;opacity:.75}.inv-fly g path{fill:#fff;stroke:#c0266d;stroke-width:2}.inv.sent .inv-fly g{animation:invfly 1.4s ease-in}}
+@keyframes invfly{70%{transform:translate(330px,-90px);opacity:1}71%,85%{transform:translate(0,0);opacity:0}100%{opacity:1}}
+@media (max-width:900px){.inv{grid-template-columns:1fr;gap:8px;padding:34px 30px 0}.inv-l{padding-bottom:10px}.inv-r{min-height:410px}}
+@media (max-width:720px){.inv{padding:28px 20px 0}.inv-go .btn{width:100%;justify-content:center}.inv-wa{width:100%;text-align:center}.inv-l .inv-s{text-align:center}.inv-paper{left:4%;right:4%;padding:20px}.inv-paper input{font-size:17px}.inv-post{right:58px;width:100px}.inv-to{left:20px}}
+@media (prefers-reduced-motion:reduce){.inv *{animation:none!important;transition:none!important}}
