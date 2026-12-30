@@ -432,8 +432,8 @@ html.aud-p [data-for="parents"]{display:block!important}
 .tb-idle #kids:not(.tb-rest) .inv-kid *{animation-play-state:running!important}
 @media (prefers-reduced-motion:reduce){.inv *{animation:none!important;transition:none!important}}
 
-/* email-card: five contact cards, three on top and two below */
-.bk-contact>:nth-child(5) .tile-ic{background:linear-gradient(135deg,#2dc4b2,#0d8076)!important}
+/* email-card: call, WhatsApp, visit and email in one row */
+.bk-contact>:nth-child(4) .tile-ic{background:linear-gradient(135deg,#2dc4b2,#0d8076)!important}
 .bk-contact b{overflow-wrap:anywhere}
-@media (min-width:1081px){.bk-contact{grid-template-columns:repeat(6,1fr)!important}.bk-contact>*{grid-column:span 2}.bk-contact>:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line)!important}.bk-contact>:nth-child(4){border-left:0!important}}
-@media (min-width:721px) and (max-width:1080px){.bk-contact>:nth-child(5){grid-column:1/-1;border-left:0!important}}
+@media (min-width:1081px){.bk-contact>a{padding:30px 20px;gap:15px}.bk-contact b{font-size:16px}}
+@media (min-width:1081px) and (max-width:1279px){.bk-contact{grid-template-columns:1fr 1fr!important}.bk-contact>:nth-child(3){border-left:0!important}.bk-contact>:nth-child(n+3){border-top:1px solid var(--line)!important}}
