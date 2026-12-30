@@ -6,6 +6,20 @@ window.tbMail = function (subject, body) {
   return { mail: esc(mail), wa: esc('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(body)), open: function () { location.href = esc(mail); } };
 };
 
+/* enquiry-sheet: paste the Google web app link between the quotes. While it is empty, the forms
+   work as before and open a ready-written email. If saving ever fails, they do the same. */
+window.TB_SHEET = '';
+window.tbSave = function (form, data, button, resume) {
+  if (!window.TB_SHEET) return Promise.resolve(false);
+  var old = button && button.innerHTML, stop = window.AbortController ? new AbortController() : null;
+  if (button) { button.disabled = true; button.textContent = 'Sending…'; }
+  var timer = setTimeout(function () { if (stop) stop.abort(); }, resume ? 90000 : 20000);
+  data['Came from'] = ({ index: 'Home', home: 'Home', labs: 'Workshops', method: 'Method', schools: 'Schools', showcase: 'Showcase', stories: 'Stories', careers: 'Careers' }[document.body.dataset.page] || 'Website') + (form.chat ? ' (chatbot)' : '');
+  return fetch(window.TB_SHEET, { method: 'POST', body: JSON.stringify({ form: form.name || form, data: data, file: resume || undefined }), signal: stop ? stop.signal : undefined })
+    .then(function (r) { return r.json(); }).then(function (r) { return !!r.ok; }).catch(function () { return false; })
+    .then(function (ok) { clearTimeout(timer); if (button) { button.disabled = false; button.innerHTML = old; } return ok; });
+};
+
 /* TinyBots: learning journey, enquiry cards and tap-to-enlarge photos */
 (function () {
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches;

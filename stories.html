@@ -1852,10 +1852,12 @@ Object.entries(forms).forEach(([k,f])=>f.addEventListener('submit',e=>{ e.preven
   const biz=k==='biz', L=biz?[['Name','name'],['School / organisation','org'],['Email','email'],['Phone','phone'],['Partnership type','type_'],['City','city'],['Looking for','msg']]:[['Parent','name'],['Student','child'],['Age','age'],['Grade','grade'],['School','school'],['Email','email'],['Phone','phone'],['City','city'],['Interests / questions','msg']];
   if(biz) data.type_=document.getElementById('z_type').value;
   const m=tbMail(biz?'Partnership request: '+data.org:'Free demo class request: '+data.child,(biz?'Hello TinyBots,\n\nWe would like to talk about a partnership.':'Hello TinyBots,\n\nI would like to book a free demo class.')+'\n\n'+L.filter(x=>data[x[1]]).map(x=>x[0]+': '+data[x[1]]).join('\n'));
+  tbSave(biz?'partner':'demo',biz?{Name:data.name,Organisation:data.org,Type:data.type_,Phone:data.phone,Email:data.email,City:data.city,Message:data.msg}:{Parent:data.name,Child:data.child,Age:data.age,Grade:data.grade,School:data.school,Phone:data.phone,Email:data.email,City:data.city,Message:data.msg},f.querySelector('button.bk-submit')).then(saved=>{
   f.hidden=true; done.hidden=false;
-  document.getElementById('bkDoneH').textContent='One last step, '+data.name.split(' ')[0]+'!';
-  document.getElementById('bkDoneP').textContent='Your request is written and ready. Press send in your email app, or send it on WhatsApp. We\'ll contact you within 48 hours of getting it.';
-  document.getElementById('bkMail').href=m.mail; document.getElementById('bkWa').href=m.wa; m.open(); done.focus(); }));
+  document.getElementById('bkMail').hidden=saved; document.getElementById('bkWa').hidden=saved;
+  document.getElementById('bkDoneH').textContent=(saved?'Thank you, ':'One last step, ')+data.name.split(' ')[0]+'!';
+  document.getElementById('bkDoneP').textContent=saved?'We have received your request. We\'ll call you within 48 hours.':'Your request is written and ready. Press send in your email app, or send it on WhatsApp. We\'ll contact you within 48 hours of getting it.';
+  document.getElementById('bkMail').href=m.mail; document.getElementById('bkWa').href=m.wa; if(!saved) m.open(); done.focus(); }); }));
 document.getElementById('bkAgain').addEventListener('click',()=>{ Object.values(forms).forEach(f=>{f.reset(); f.querySelectorAll('.err').forEach(x=>x.classList.remove('err'));}); done.hidden=true; setTab(tabs.dataset.on||'parents'); });
 document.addEventListener('click',e=>{ const a=e.target.closest('[data-bk-open]'); if(a){ done.hidden=true; setTab(a.dataset.bkOpen); } });
 window.pickInterest=function(name){ setTab('parents'); const m=document.getElementById('p_msg'); if(m&&name) m.value='I\'m interested in '+name+'.'; };
@@ -1891,7 +1893,7 @@ const sfVal=(el,ok)=>{ const f=el.closest('.f'); f.classList.toggle('err',!ok); 
 const sfPhone=v=>{ const d=v.replace(/\D/g,''); return d.length>=10&&/^[6-9]\d{9}$/.test(d.slice(-10)); };
 $('#sf').addEventListener('submit',e=>{ e.preventDefault(); const c=$('#s3').value.trim();
   const em=$('#s5').value.trim(); const ok=[sfVal($('#s1'),$('#s1').value.trim().length>1),sfVal($('#s2'),$('#s2').value.trim().length>1),sfVal($('#s3'),sfPhone(c)),sfVal($('#s5'),/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))].every(Boolean);
-  if(!ok) return; const m=tbMail('School workshop request: '+$('#s1').value.trim(),'Hello TinyBots,\n\nWe would like a workshop at our school.\n\nSchool: '+$('#s1').value.trim()+'\nContact person: '+$('#s2').value.trim()+($('#s4').value?'\nStudents: '+$('#s4').value:'')+'\nPhone: '+c+'\nEmail: '+em); $('#sMail').href=m.mail; $('#sWa').href=m.wa; e.target.style.display='none'; $('#sOk').classList.add('show'); m.open(); });
+  if(!ok) return; const m=tbMail('School workshop request: '+$('#s1').value.trim(),'Hello TinyBots,\n\nWe would like a workshop at our school.\n\nSchool: '+$('#s1').value.trim()+'\nContact person: '+$('#s2').value.trim()+($('#s4').value?'\nStudents: '+$('#s4').value:'')+'\nPhone: '+c+'\nEmail: '+em); $('#sMail').href=m.mail; $('#sWa').href=m.wa; const sF=e.target; tbSave('school',{School:$('#s1').value.trim(),'Contact person':$('#s2').value.trim(),Students:$('#s4').value,Phone:c,Email:em},sF.querySelector('[type=submit]')).then(saved=>{ sF.style.display='none'; const o=$('#sOk'); if(saved){ $('h3',o).textContent='Thank you!'; $('p',o).textContent='We have received your request. We\'ll contact you within 48 hours.'; $('.bk-done-cta',o).hidden=true; } o.classList.add('show'); if(!saved) m.open(); }); });
 function confetti(){ if(reduce) return; const c=$('#confetti'),x=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight; const cols=['#ff6b2c','#ff4a5e','#f8b515','#0fb59f','#5b4cf0','#3b82f6']; const ps=Array.from({length:150},()=>({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*15,vy:-Math.random()*15-4,s:Math.random()*7+5,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.random()*6|0]})); let f=0; (function d(){ x.clearRect(0,0,c.width,c.height); ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.42;p.vx*=.99;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);x.restore();}); if(++f<110) requestAnimationFrame(d); else x.clearRect(0,0,c.width,c.height); })(); }
 
 
@@ -1929,7 +1931,8 @@ function bookFlow(t){
   if(!fd.a){ fd.a=t; return bot("Which day suits you best?",["Saturday","Sunday","Weekday evening"]); }
   fd.d=t; flow=null;
   const m=tbMail('Free demo class request: '+fd.n,'Hello TinyBots,\n\nI would like to book a free demo class.\n\nName: '+fd.n+'\nPhone: '+fd.p+'\nChild\'s age: '+fd.a+'\nBest day: '+fd.d);
-  bot('<b>One last step.</b> Send us these details and we\'ll call you within 48 hours to confirm your slot.',null,`<div class="qr"><a href="${m.mail}">Send by email</a><a href="${m.wa}" target="_blank" rel="noopener" style="background:#25d366;color:#fff;border-color:#25d366">Send on WhatsApp</a></div>`); }
+  const lead={Parent:fd.n,Phone:fd.p,Age:fd.a,Message:'Best day: '+fd.d};
+  tbSave({name:'demo',chat:1},lead).then(saved=>saved?bot('<b>Thank you!</b> We have your details and will call you within 48 hours to confirm your slot.',MQR):bot('<b>One last step.</b> Send us these details and we\'ll call you within 48 hours to confirm your slot.',null,`<div class="qr"><a href="${m.mail}">Send by email</a><a href="${m.wa}" target="_blank" rel="noopener" style="background:#25d366;color:#fff;border-color:#25d366">Send on WhatsApp</a></div>`)); }
 $('#cf').addEventListener('submit',e=>{ e.preventDefault(); const v=$('#ci').value.trim(); if(!v) return; $('#ci').value=''; $$('.qr',cb).forEach(q=>q.remove()); handle(v); });
 window.handle=handle; window.openChat=openChat;
 </script>
