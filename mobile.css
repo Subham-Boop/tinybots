@@ -323,3 +323,12 @@ html.aud-p [data-for="parents"]{display:block!important}
 @media (max-width:1080px){.qb-notes{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:720px){.qb>.reveal:first-child{grid-template-columns:1fr;gap:10px}#faqL{padding:32px 16px 28px;border-width:9px}.qb-notes{grid-template-columns:1fr;gap:28px}.qb-n{--r:-.6deg!important}.qb-n:nth-child(even){--r:.6deg!important}}
 @media (prefers-reduced-motion:reduce){.qb-n{transition:none}}
+
+/* gallery-groups: Robots, Science, Events and Videos each get their own heading */
+.gal-h{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin-top:34px;padding-bottom:12px;border-bottom:2px solid rgba(255,170,90,.32)}
+.gal-h:first-child{margin-top:0}
+.gal-h h3{font:800 30px/1.2 var(--font-d);letter-spacing:-.02em;color:#ffb021;margin:0}
+.gal-h p{margin:0;font-size:16px;color:#f3dcc8}
+.gal-h span{margin-left:auto;font:700 14px var(--font-b);color:#f3dcc8}
+.gal-h.hidden{display:none!important}
+@media (max-width:720px){.gal-h{margin-top:22px}.gal-h h3{font-size:25px}.gal-h p{order:3;width:100%;font-size:14.5px}}
