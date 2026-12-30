@@ -123,7 +123,7 @@ window.tbMail = function (subject, body) {
   function scan() {
     list = document.getAnimations().filter(function (a) {
       var t = a.effect && a.effect.getTiming && a.effect.getTiming();
-      return a.animationName && t && t.iterations === Infinity && a.effect.target && !a.effect.target.closest('.inv-kid'); /* the young inventor always jumps */
+      return a.animationName && t && t.iterations === Infinity && a.effect.target && !a.effect.target.closest('.inv-kid,.sp-track'); /* the young inventor and the photo strip never stop */
     });
     list.forEach(function (a) { if (a.playState === 'running') a.pause(); });
   }
@@ -134,7 +134,7 @@ window.tbMail = function (subject, body) {
     if (n++ % 20 === 0) scan();
     list.forEach(function (a) {
       var el = a.effect.target;
-      if ((calm && !el.closest(KEEP)) || el.closest('.tb-rest') || (el.classList.contains('sp-track') && el.parentNode.matches(':hover'))) return;
+      if ((calm && !el.closest(KEEP)) || el.closest('.tb-rest')) return;
       a.currentTime = (a.currentTime || 0) + STEP;
     });
   }, STEP);
