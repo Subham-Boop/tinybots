@@ -1,3 +1,11 @@
+/* tbMail: every form uses this. It writes an email (and the same WhatsApp message) with the visitor's
+   details filled in. The address and number come from CONFIG in each page. Nothing is sent until they press send. */
+window.tbMail = function (subject, body) {
+  var mail = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent((body + '\n').replace(/\n/g, '\r\n'));
+  var esc = function (u) { return u.replace(/'/g, '%27'); };
+  return { mail: esc(mail), wa: esc('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(body)), open: function () { location.href = esc(mail); } };
+};
+
 /* TinyBots: learning journey, enquiry cards and tap-to-enlarge photos */
 (function () {
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -115,7 +123,7 @@
   function scan() {
     list = document.getAnimations().filter(function (a) {
       var t = a.effect && a.effect.getTiming && a.effect.getTiming();
-      return a.animationName && t && t.iterations === Infinity && a.effect.target;
+      return a.animationName && t && t.iterations === Infinity && a.effect.target && !a.effect.target.closest('.inv-kid'); /* the young inventor always jumps */
     });
     list.forEach(function (a) { if (a.playState === 'running') a.pause(); });
   }

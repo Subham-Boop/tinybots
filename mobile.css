@@ -394,22 +394,22 @@ html.aud-p [data-for="parents"]{display:block!important}
 .inv-env{left:196px;margin:0 0 0 auto}
 .inv-kid{position:absolute;left:-14px;bottom:10px;width:236px;height:auto;overflow:visible}
 .inv-kid .k-body,.inv-kid .k-idea,.inv-kid .k-sh,.inv-kid .k-bits{transform-box:view-box}
-.k-body{transform-origin:122px 330px;animation:khop 4.8s ease-in-out infinite}
-.k-idea{transform:translateY(-9px);animation:kidea 4.8s ease-in-out infinite}
-.k-sh{transform-origin:122px 340px;animation:kshadow 4.8s ease-in-out infinite}
-.k-armL{transform-origin:95px 188px;animation:kwave 4.8s ease-in-out infinite}
-.k-armR{transform-origin:148px 188px;animation:klift 4.8s ease-in-out infinite}
-.k-head{transform-origin:121px 162px;animation:knod 4.8s ease-in-out infinite}
+.k-body{transform-origin:122px 330px;animation:khop 1.1s ease-in-out infinite}
+.k-idea{transform:translateY(-9px);animation:kidea 1.1s ease-in-out infinite}
+.k-sh{transform-origin:122px 340px;animation:kshadow 1.1s ease-in-out infinite}
+.k-armL{transform-origin:95px 188px;animation:kwave 2.2s ease-in-out infinite}
+.k-armR{transform-origin:148px 188px;animation:klift 2.2s ease-in-out infinite}
+.k-head{transform-origin:121px 162px;animation:knod 2.2s ease-in-out infinite}
 .k-glow{transform-box:view-box;transform-origin:121px 32px;animation:kglow 2.4s ease-in-out infinite}
 .k-led{animation:kled 1.2s steps(2,jump-none) infinite}
 .k-bits path{transform-box:fill-box;transform-origin:center;animation:ktwink 2.4s ease-in-out infinite}.k-bits path:nth-child(2){animation-delay:-.8s}.k-bits path:nth-child(3){animation-delay:-1.6s}
-.inv.sent .k-body,.inv.sent .k-idea,.inv.sent .k-sh,.inv.sent .k-armL,.inv.sent .k-armR{animation-duration:1.6s;animation-iteration-count:4}
-@keyframes khop{0%,44%,100%{transform:none}5%,27%{transform:scale(1.04,.95)}14%,36%{transform:translateY(-22px) scale(.99,1.02)}}
-@keyframes kidea{0%,5%,27%,44%,100%{transform:translateY(-9px)}14%,36%{transform:translateY(-34px)}}
-@keyframes kshadow{0%,5%,27%,44%,100%{transform:none}14%,36%{transform:scale(.68)}}
-@keyframes kwave{0%,44%,100%{transform:none}10%,32%{transform:rotate(9deg)}20%,38%{transform:rotate(-8deg)}}
-@keyframes klift{0%,44%,100%{transform:none}14%,36%{transform:rotate(-7deg)}25%{transform:rotate(4deg)}}
-@keyframes knod{0%,44%,100%{transform:none}14%{transform:rotate(-4deg)}36%{transform:rotate(4deg)}}
+.inv.sent .k-body,.inv.sent .k-idea,.inv.sent .k-sh,.inv.sent .k-armL,.inv.sent .k-armR{animation-duration:.7s}
+@keyframes khop{0%,100%{transform:scale(1.04,.95);animation-timing-function:cubic-bezier(.2,.7,.4,1)}50%{transform:translateY(-26px) scale(.99,1.02);animation-timing-function:cubic-bezier(.6,0,.8,.3)}}
+@keyframes kidea{0%,100%{transform:translateY(-3px);animation-timing-function:cubic-bezier(.2,.7,.4,1)}50%{transform:translateY(-38px);animation-timing-function:cubic-bezier(.6,0,.8,.3)}}
+@keyframes kshadow{0%,100%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.4,1)}50%{transform:scale(.62);animation-timing-function:cubic-bezier(.6,0,.8,.3)}}
+@keyframes kwave{0%,50%,100%{transform:none}25%{transform:rotate(-7deg)}75%{transform:rotate(3deg)}}
+@keyframes klift{0%,50%,100%{transform:none}25%{transform:rotate(4deg)}75%{transform:rotate(-1deg)}}
+@keyframes knod{0%,50%,100%{transform:none}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
 @keyframes kglow{50%{transform:scale(1.28);opacity:.2}}
 @keyframes kled{to{fill:#ff5a55}}
 @keyframes ktwink{50%{transform:scale(.45);opacity:.5}}
@@ -428,4 +428,12 @@ html.aud-p [data-for="parents"]{display:block!important}
 .inv-paper input{margin-bottom:8px;height:40px}
 .k-rec{animation:krec 1.2s steps(2,jump-none) infinite}
 @keyframes krec{to{opacity:.15}}
+/* keep jumping while the visitor is still; he only rests when scrolled off screen */
+.tb-idle #kids:not(.tb-rest) .inv-kid *{animation-play-state:running!important}
 @media (prefers-reduced-motion:reduce){.inv *{animation:none!important;transition:none!important}}
+
+/* email-card: five contact cards, three on top and two below */
+.bk-contact>:nth-child(5) .tile-ic{background:linear-gradient(135deg,#2dc4b2,#0d8076)!important}
+.bk-contact b{overflow-wrap:anywhere}
+@media (min-width:1081px){.bk-contact{grid-template-columns:repeat(6,1fr)!important}.bk-contact>*{grid-column:span 2}.bk-contact>:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line)!important}.bk-contact>:nth-child(4){border-left:0!important}}
+@media (min-width:721px) and (max-width:1080px){.bk-contact>:nth-child(5){grid-column:1/-1;border-left:0!important}}
