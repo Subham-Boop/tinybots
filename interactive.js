@@ -119,7 +119,7 @@ window.tbMail = function (subject, body) {
 /* Run the endless animations together at 20 frames a second instead of 60 */
 (function () {
   if (!document.getAnimations || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  var list = [], root = document.documentElement, STEP = 50, n = 0, KEEP = '.drone,.ul-car';
+  var list = [], root = document.documentElement, STEP = 50, n = 0, KEEP = '.drone,.ul-car,.fq-r,.wm';
   function scan() {
     list = document.getAnimations().filter(function (a) {
       var t = a.effect && a.effect.getTiming && a.effect.getTiming();

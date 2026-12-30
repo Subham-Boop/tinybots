@@ -559,3 +559,45 @@ html[data-theme="dark"] .cr-m a{color:#ffa86b}
 .pe .pe-big b{font-size:21px}.pe .pe-big span{font-size:15px}
 @media (max-width:1080px){.pe{grid-template-columns:1fr 1fr}.pe .pe-big{grid-row:auto;aspect-ratio:4/3}}
 @media (max-width:720px){.pe{gap:10px}.pe figure{border-radius:16px}.pe figcaption{padding:22px 11px 8px}.pe figcaption b{font-size:13px}.pe figcaption span{display:none}.pe .pe-big b{font-size:16px}}
+
+/* parent-questions: robot buddy card beside coloured question cards */
+.ph-faqw{max-width:1200px!important}
+.fq-g{display:grid;grid-template-columns:380px 1fr;gap:30px;align-items:stretch}
+.fq-c{position:relative;display:flex;flex-direction:column;align-items:center;padding:28px 26px 26px;border-radius:28px;overflow:hidden;color:#fff;background:linear-gradient(150deg,#ff9a3d,#ff4a5e);box-shadow:0 30px 60px -34px rgba(200,60,20,.75)}
+.fq-c .fq-b{position:relative;z-index:1;margin:0;padding:14px 22px;border-radius:20px;background:#fff;color:#4a3020;font:600 18px/1.35 var(--font-d);text-align:center;box-shadow:0 14px 26px -16px rgba(90,25,5,.6)}
+.fq-b b{display:block;font-size:23px;color:#d63a17}
+.fq-b::after{content:"";position:absolute;left:50%;bottom:-9px;width:20px;height:20px;margin-left:-10px;background:#fff;transform:rotate(45deg);border-radius:4px}
+.fq-r{flex:1;min-height:270px;width:100%;position:relative;margin:20px 0 18px}
+.fq-r::before{content:"";position:absolute;left:50%;top:50%;height:96%;aspect-ratio:1;max-width:100%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 50% 38%,#fffdf6,#d9f1fb)}
+.tb-idle #p-faq:not(.tb-rest) .fq-r img{animation-play-state:running!important}
+.fq-r img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 95%;animation:fqBob 3.6s ease-in-out infinite}
+@keyframes fqBob{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.fq-a{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;width:100%}
+.fq-a a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 12px;border-radius:99px;font:700 15px var(--font-d);white-space:nowrap}
+.fq-a svg{width:19px;height:19px}
+.fq-w{background:#fff;color:#0d7a3e}.fq-t{background:#2b1408;color:#fff}
+.fq-a a:hover{transform:translateY(-2px)}
+.ph-faq{align-content:start}
+.fq-g .ph-faq{gap:14px}
+.ph-faq details{--c:#e8590c;--t:#ffe8d8;border-radius:20px!important;padding:0 20px!important;border:2px solid transparent!important;box-shadow:0 12px 28px -22px rgba(120,50,10,.55);transition:border-color .25s,box-shadow .25s,transform .25s!important}
+.ph-faq .q2{--c:#1a66c9;--t:#e0edff}.ph-faq .q3{--c:#0b7f72;--t:#d8f5ef}.ph-faq .q4{--c:#a86400;--t:#fff0c9}.ph-faq .q5{--c:#c92a55;--t:#ffe1e9}
+.ph-faq details:hover{transform:translateX(5px)}
+.ph-faq details[open]{border-color:var(--c)!important;transform:none;box-shadow:0 22px 44px -28px rgba(120,50,10,.7)}
+.ph-faq summary{justify-content:flex-start!important;gap:16px!important;padding:16px 0!important;border-radius:14px}
+.ph-faq summary b{flex:1;font:700 18.5px/1.35 var(--font-d);letter-spacing:-.01em}
+.fq-i{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:var(--t);color:var(--c);transition:background .25s,color .25s}
+.fq-i svg{width:25px;height:25px}
+.ph-faq details[open] .fq-i{background:var(--c);color:#fff}
+.ph-faq summary span{width:36px!important;height:36px!important;background:var(--t)!important;color:var(--c)!important}
+.ph-faq details>p{padding:0 40px 22px 66px!important;font-size:17px;line-height:1.65;margin:0}
+.ph-faq details[open]>p{animation:fqIn .35s ease}
+@keyframes fqIn{from{opacity:0;transform:translateY(-6px)}}
+html[data-theme="dark"] .ph-faq details{--c:#ff9a5c;--t:#43281a}
+html[data-theme="dark"] .ph-faq .q2{--c:#7db4ff;--t:#1d2f4a}html[data-theme="dark"] .ph-faq .q3{--c:#5fd9c8;--t:#14382f}html[data-theme="dark"] .ph-faq .q4{--c:#ffc95c;--t:#42310f}html[data-theme="dark"] .ph-faq .q5{--c:#ff8fac;--t:#471d2b}
+html[data-theme="dark"] .ph-faq details[open] .fq-i{color:#24170f}
+@media (max-width:1000px){.fq-g{grid-template-columns:1fr;gap:20px}.fq-c{display:grid;grid-template-columns:1fr 1.3fr;grid-template-rows:auto auto;column-gap:16px;align-items:center;padding:22px}.fq-r{grid-column:1;grid-row:1/3;min-height:230px;margin:0;height:100%}.fq-c .fq-b{align-self:end}.fq-b::after{left:-7px;bottom:50%;margin:0 0 -10px}.fq-a{grid-template-columns:1fr;margin-top:18px;align-self:start}}
+@media (max-width:720px){.fq-c{padding:18px 16px;border-radius:22px;column-gap:14px}.fq-r{min-height:200px}.fq-c .fq-b{padding:12px 12px;font-size:15px}.fq-b b{font-size:19px}.fq-a{gap:8px;margin-top:12px}.fq-a a{min-height:46px;font-size:14px}.fq-g .ph-faq{gap:10px}.ph-faq details{padding:0 14px!important}.ph-faq details:hover{transform:none}.ph-faq summary{gap:12px!important;padding:13px 0!important}.ph-faq summary b{font-size:16px}.fq-i{width:42px;height:42px;border-radius:13px}.ph-faq details>p{padding:0 4px 17px!important;font-size:16px}}
+@media (prefers-reduced-motion:reduce){.fq-r img,.ph-faq details[open]>p{animation:none}}
+@media (max-width:720px){.fq-r::before{width:100%;height:100%;aspect-ratio:auto;border-radius:18px}.fq-r img{padding:12px 8px;box-sizing:border-box}}
+/* windmill: the blades turn around the red hub */
+.spin.wm{transform-box:view-box;transform-origin:100px 100px;animation-duration:3.2s}
