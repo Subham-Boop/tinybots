@@ -537,3 +537,10 @@ html[data-theme="dark"] .cr-m a{color:#ffa86b}
 .ft-e{padding:18px 0 24px;gap:10px 22px}.ft-m{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){.ft *{animation:none!important}.ft-run svg{left:0}}
+/* studio-models: the three 3D project pictures in the home page collage */
+.hs-collage .cut img.cutout{filter:none!important;padding:8px!important}
+.hs-collage .c1.cut img.cutout{padding:2px 4px 9% 2px!important;object-position:40% 50%}
+.hs-collage .c1.cut{background:radial-gradient(circle at 50% 40%,#fff6ec,#ffd9b8)!important}
+.hs-collage .cut img.cutout{background:none!important}
+.hs-collage .c2.cut img.cutout{padding:6px 2px 6px 15%!important}
+.hs-collage .cut:hover img,.hs-collage .cut:focus-visible img,.hs-collage .cut.up img{filter:none!important}
