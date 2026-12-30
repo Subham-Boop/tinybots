@@ -388,4 +388,33 @@ html.aud-p [data-for="parents"]{display:block!important}
 @keyframes invfly{70%{transform:translate(330px,-90px);opacity:1}71%,85%{transform:translate(0,0);opacity:0}100%{opacity:1}}
 @media (max-width:900px){.inv{grid-template-columns:1fr;gap:8px;padding:34px 30px 0}.inv-l{padding-bottom:10px}.inv-r{min-height:410px}}
 @media (max-width:720px){.inv{padding:28px 20px 0}.inv-go .btn{width:100%;justify-content:center}.inv-wa{width:100%;text-align:center}.inv-l .inv-s{text-align:center}.inv-paper{left:4%;right:4%;padding:20px}.inv-paper input{font-size:17px}.inv-post{right:58px;width:100px}.inv-to{left:20px}}
+/* invention-kid: the young inventor who hops beside the letter */
+.inv{grid-template-columns:1fr 1.42fr;gap:20px}
+.inv h3{font-size:clamp(29px,2.9vw,40px)}
+.inv-env{left:196px;margin:0 0 0 auto}
+.inv-kid{position:absolute;left:-14px;bottom:10px;width:236px;height:auto;overflow:visible}
+.inv-kid .k-body,.inv-kid .k-idea,.inv-kid .k-sh,.inv-kid .k-bits{transform-box:view-box}
+.k-body{transform-origin:122px 330px;animation:khop 4.8s ease-in-out infinite}
+.k-idea{transform:translateY(-9px);animation:kidea 4.8s ease-in-out infinite}
+.k-sh{transform-origin:122px 340px;animation:kshadow 4.8s ease-in-out infinite}
+.k-armL{transform-origin:95px 188px;animation:kwave 4.8s ease-in-out infinite}
+.k-armR{transform-origin:148px 188px;animation:klift 4.8s ease-in-out infinite}
+.k-head{transform-origin:121px 162px;animation:knod 4.8s ease-in-out infinite}
+.k-glow{transform-box:view-box;transform-origin:121px 32px;animation:kglow 2.4s ease-in-out infinite}
+.k-led{animation:kled 1.2s steps(2,jump-none) infinite}
+.k-bits path{transform-box:fill-box;transform-origin:center;animation:ktwink 2.4s ease-in-out infinite}.k-bits path:nth-child(2){animation-delay:-.8s}.k-bits path:nth-child(3){animation-delay:-1.6s}
+.inv.sent .k-body,.inv.sent .k-idea,.inv.sent .k-sh,.inv.sent .k-armL,.inv.sent .k-armR{animation-duration:1.6s;animation-iteration-count:4}
+@keyframes khop{0%,44%,100%{transform:none}5%,27%{transform:scale(1.04,.95)}14%,36%{transform:translateY(-22px) scale(.99,1.02)}}
+@keyframes kidea{0%,5%,27%,44%,100%{transform:translateY(-9px)}14%,36%{transform:translateY(-34px)}}
+@keyframes kshadow{0%,5%,27%,44%,100%{transform:none}14%,36%{transform:scale(.68)}}
+@keyframes kwave{0%,44%,100%{transform:none}10%,32%{transform:rotate(9deg)}20%,38%{transform:rotate(-8deg)}}
+@keyframes klift{0%,44%,100%{transform:none}14%,36%{transform:rotate(-7deg)}25%{transform:rotate(4deg)}}
+@keyframes knod{0%,44%,100%{transform:none}14%{transform:rotate(-4deg)}36%{transform:rotate(4deg)}}
+@keyframes kglow{50%{transform:scale(1.28);opacity:.2}}
+@keyframes kled{to{fill:#ff5a55}}
+@keyframes ktwink{50%{transform:scale(.45);opacity:.5}}
+@media (min-width:1081px){.inv-fly{left:auto;right:36px;top:-46px;width:176px}}
+@media (min-width:1081px) and (max-width:1260px){.inv-post{display:none}}
+@media (max-width:1080px){.inv{grid-template-columns:1fr;gap:8px;padding:38px 34px 0}.inv-l{padding-bottom:10px}.inv-r{min-height:410px;width:100%;max-width:720px;margin:0 auto}}
+@media (max-width:720px){.inv{padding:28px 20px 0}.inv-r{min-height:636px}.inv-env{left:0;margin:auto}.inv-kid{left:50%;bottom:318px;width:210px;margin-left:-105px}.k-sh{display:none}}
 @media (prefers-reduced-motion:reduce){.inv *{animation:none!important;transition:none!important}}
