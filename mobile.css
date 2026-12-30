@@ -817,3 +817,10 @@ html[data-theme="dark"] .jp input:checked+span{background:linear-gradient(135deg
 .cr-c:nth-child(2) .cr-i{background:#d3f3ec;color:#0b7669}.cr-c:nth-child(3) .cr-i{background:#e9e0ff;color:#6d3fc4}
 .cr-3 .cr-c>div{padding:28px 26px}.cr-3 .cr-c h3{font-size:22px}.cr-3 .cr-c p{font-size:16.5px}
 @media (max-width:720px){.cr-q{gap:12px}.cr-q a{padding:15px 16px;gap:14px}.cr-q i{width:54px;height:54px}.cr-q b{font-size:20px}.jt-i{width:66px;height:66px;margin-bottom:16px}}
+
+/* steady-menu: the top bar keeps one size and never slides away, so it cannot flicker while scrolling */
+.header,.header.hide{transform:none!important;transition:none!important}
+.header-in{transition:none!important;border-bottom-color:rgba(120,60,20,.12)!important}
+.header .nav,.header.scrolled .nav{height:72px!important;transition:none!important}
+.header .logo-img,.header.scrolled .logo-img{height:52px!important;transition:none!important}
+@media (max-width:720px){.header .nav,.header.scrolled .nav{height:64px!important}.header .logo-img,.header.scrolled .logo-img{height:42px!important}}
