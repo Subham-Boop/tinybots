@@ -417,4 +417,15 @@ html.aud-p [data-for="parents"]{display:block!important}
 @media (min-width:1081px) and (max-width:1260px){.inv-post{display:none}}
 @media (max-width:1080px){.inv{grid-template-columns:1fr;gap:8px;padding:38px 34px 0}.inv-l{padding-bottom:10px}.inv-r{min-height:410px;width:100%;max-width:720px;margin:0 auto}}
 @media (max-width:720px){.inv{padding:28px 20px 0}.inv-r{min-height:636px}.inv-env{left:0;margin:auto}.inv-kid{left:50%;bottom:318px;width:210px;margin-left:-105px}.k-sh{display:none}}
+/* invention-video: the three steps and the video clip on the letter */
+.inv-st{list-style:none;margin:0;padding:0;counter-reset:st;display:grid;gap:10px;max-width:47ch}
+.inv-st li{counter-increment:st;position:relative;padding-left:40px;min-height:28px;font-size:16px;line-height:1.5;color:#fff}
+.inv-st li::before{content:counter(st);position:absolute;left:0;top:-1px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#b3124f;font:800 14px var(--font-d)}
+.inv-go{margin:22px 0 12px}
+@media (min-width:1081px){.inv h3{font-size:clamp(28px,2.6vw,37px)}.inv-l{padding-right:22px}}
+.inv-clip{display:flex;align-items:center;gap:9px;font:700 15px var(--font-d);color:#2b1a10}
+.inv-clip svg{width:27px;height:27px;flex:none}
+.inv-paper input{margin-bottom:8px;height:40px}
+.k-rec{animation:krec 1.2s steps(2,jump-none) infinite}
+@keyframes krec{to{opacity:.15}}
 @media (prefers-reduced-motion:reduce){.inv *{animation:none!important;transition:none!important}}
