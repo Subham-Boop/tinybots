@@ -123,7 +123,7 @@ window.tbMail = function (subject, body) {
   function scan() {
     list = document.getAnimations().filter(function (a) {
       var t = a.effect && a.effect.getTiming && a.effect.getTiming();
-      return a.animationName && t && t.iterations === Infinity && a.effect.target && !a.effect.target.closest('.inv-kid,.sp-track'); /* the young inventor and the photo strip never stop */
+      return a.animationName && t && t.iterations === Infinity && a.effect.target && !a.effect.target.closest('.inv-kid,.sp-track,.ft'); /* the young inventor and the photo strip never stop */
     });
     list.forEach(function (a) { if (a.playState === 'running') a.pause(); });
   }
