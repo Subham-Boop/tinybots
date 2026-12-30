@@ -1649,12 +1649,6 @@ img,svg,video{max-width:100%}
       </div>
     </div>
     </div>
-    <div class="bk-contact reveal">
-      <a href="tel:+919022323460"><span class="tile-ic" style="color:#ff6b2c"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><small>Call</small><b>+91 90223 23460</b><em>Call now</em></div></a>
-      <a href="#" data-wa="general"><span class="tile-ic" style="color:#16a34a"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.42"/></svg></span><div><small>WhatsApp</small><b>Chat with us</b><em>Start a chat</em></div></a>
-      <a href="https://www.google.com/maps/dir/?api=1&destination=TinyBots+Robotics&destination_place_id=ChIJ6aIBo0DHwjsRNmQNaDZe0nk" target="_blank" rel="noopener"><span class="tile-ic" style="color:#e11d48"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><div><small>Visit</small><b>Alandi Road Training Centre, Pune</b><em>Get directions</em></div></a>
-      <a href="mailto:info@mytinybots.com"><span class="tile-ic" style="color:#0d9488"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div><small>Email</small><b>info@mytinybots.com</b><em>Write to us</em></div></a>
-  </div>
 </section>
 
 </main>
@@ -1958,7 +1952,7 @@ function handle(t){ me(t); const s=t.toLowerCase(); if(flow) return bookFlow(t);
   if(/e-?mail/.test(s)) return bot(`You can write to us at <a href="mailto:${CONFIG.email}" style="text-decoration:underline">${CONFIG.email}</a>.`,MQR);
   if(/person|human|call|whatsapp|talk/.test(s)) return bot("Of course. Our team usually replies within 10 minutes on WhatsApp.",null,`<div class="qr"><a href="${waLink('chat')}" target="_blank" rel="noopener" style="background:#25d366;color:#fff;border-color:#25d366">${WA_SVG.replace('class="i','class="i i-sm')} Continue on WhatsApp</a></div>`);
   if(/safe/.test(s)) return bot("Completely safe: low-voltage batteries (3–9 V), child-safe tools and an instructor at every table.",MQR);
-  if(/where|location|address/.test(s)) return bot("We're at our activity centre (map in the booking section) and at partner schools.",MQR);
+  if(/where|location|address/.test(s)) return bot("We're at our Alandi Road Training Centre in Pune (map link at the bottom of the page) and at partner schools.",MQR);
   bot("I'm still learning. Try one of these, or talk to a person.",MQR); }
 function bookFlow(t){
   if(!fd.n){ fd.n=t; return bot(`Thanks, ${t.split(' ')[0]}. What's your mobile / WhatsApp number?`); }
