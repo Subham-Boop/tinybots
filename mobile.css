@@ -603,3 +603,42 @@ html[data-theme="dark"] .ph-faq details[open] .fq-i{color:#24170f}
 .spin.wm{transform-box:view-box;transform-origin:100px 100px;animation-duration:3.2s}
 /* build-3d: a 3D project picture in the Build Explorer, clear of the photo and the labels */
 .ex-vis img.sc-3d{position:absolute;left:4%;right:4%;bottom:46px;width:92%;height:calc(100% - 128px);object-fit:contain;object-position:50% 100%}
+
+/* why-parents: one big story card, then five colourful cards with real students */
+.wy-f{display:grid;grid-template-columns:1.06fr 1fr;border-radius:30px;overflow:hidden;color:#fff;background:linear-gradient(140deg,#d9480f,#c2255c);box-shadow:0 34px 70px -38px rgba(190,50,30,.8)}
+.wy-f figure,.wy-g figure{margin:0;overflow:hidden;aspect-ratio:4/3}
+.wy-f img,.wy-g img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.wy-t{padding:30px 38px;display:flex;flex-direction:column;justify-content:center}
+.wy-t h3{font-size:clamp(27px,2.7vw,38px);line-height:1.12;color:#fff;margin:0 0 12px}
+.wy-t h3 span{color:#ffd977}
+.wy-t p{font-size:17px;line-height:1.6;color:#fff;margin:0 0 22px}
+.wy-c{display:grid;grid-template-columns:1fr 1.12fr;gap:12px;align-items:center}
+.wy-c>div{border-radius:20px;padding:18px 16px}
+.wy-c h4{font-size:16px;margin:0 0 10px}
+.wy-c ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.wy-c li{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.3}
+.wy-c svg{flex:none}
+.wy-o{background:rgba(60,8,8,.34)}.wy-o h4,.wy-o li{color:#ffe9e0}
+.wy-n{background:#fff;padding:24px 18px!important;box-shadow:0 18px 34px -18px rgba(60,5,5,.7)}
+.wy-n h4{color:#c9360f;font-size:19px}.wy-n li{color:#2b1a10;font-weight:600}
+.wy-n svg{color:#fff;background:#12924f;border-radius:50%;padding:4px;width:22px;height:22px;stroke-width:3}
+.wy-g{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:22px}
+.wy-g article{--c:#d9480f;--t:#ffe3d0;grid-column:span 2;border-radius:26px;overflow:hidden;background:var(--t);transition:transform .3s,box-shadow .3s;box-shadow:0 18px 40px -30px rgba(120,50,10,.7)}
+.wy-g .wy-w{grid-column:span 3;display:grid;grid-template-columns:1.15fr 1fr;align-items:center}
+.wy-g .wy-2{--c:#1a5fc0;--t:#dbe9ff}.wy-g .wy-3{--c:#0b7669;--t:#d3f3ec}.wy-g .wy-4{--c:#6d3fc4;--t:#e9e0ff}.wy-g .wy-5{--c:#9a5b00;--t:#ffecb8}
+.wy-g article:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(120,50,10,.8)}
+.wy-g article:hover img,.wy-f:hover img{transform:scale(1.04)}
+.wy-g article>div{position:relative;padding:0 24px 24px}
+.wy-g .wy-w>div{padding:18px 22px}
+@media (min-width:1081px){.wy-g .wy-w{align-items:stretch}.wy-g .wy-w figure{aspect-ratio:auto;position:relative;min-width:0;min-height:236px}.wy-g .wy-w img{position:absolute;inset:0}.wy-g .wy-w>div{align-self:center;min-width:0}}
+.wy-i{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--c);color:#fff;border:4px solid var(--t);margin:-32px 0 10px;position:relative}
+.wy-w .wy-i{margin:0 0 12px}
+.wy-i svg{width:25px;height:25px}
+.wy-g h3{font-size:22px;line-height:1.2;margin:0 0 7px;color:#1f140d}
+.wy-g p{font-size:16px;line-height:1.55;color:#4a3528;margin:0}
+html[data-theme="dark"] .wy-g article{--t:#3a2113}html[data-theme="dark"] .wy-g .wy-2{--t:#182a47}html[data-theme="dark"] .wy-g .wy-3{--t:#12362f}html[data-theme="dark"] .wy-g .wy-4{--t:#2b1f4a}html[data-theme="dark"] .wy-g .wy-5{--t:#3d2d0c}
+html[data-theme="dark"] .wy-g h3{color:#fff}html[data-theme="dark"] .wy-g p{color:#efdccd}
+@media (max-width:1080px){.wy-f{grid-template-columns:1fr}.wy-g article,.wy-g .wy-w{grid-column:span 3;display:block}.wy-g .wy-5{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}.wy-g .wy-w>div{padding:0 24px 24px}.wy-w .wy-i{margin:-32px 0 10px}.wy-g .wy-5>div{padding:20px 26px}.wy-5 .wy-i{margin:0 0 12px}}
+@media (max-width:720px){.wy-f{border-radius:24px}.wy-t{padding:24px 18px 20px}.wy-t p{font-size:16px;margin-bottom:18px}.wy-c{gap:8px}.wy-c>div{padding:15px 11px!important}.wy-c li{font-size:14px;gap:6px}.wy-n h4{font-size:17px}
+.wy-g{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:16px -18px 0;padding:6px 18px 26px;scroll-padding-inline:18px}.wy-g::-webkit-scrollbar{display:none}
+.wy-g article,.wy-g .wy-w,.wy-g .wy-5{flex:0 0 82%;display:block;scroll-snap-align:start}.wy-g .wy-5>div{padding:0 24px 24px}.wy-5 .wy-i{margin:-32px 0 10px}.wy-g article:hover{transform:none}}
