@@ -1662,8 +1662,46 @@ html[data-theme="dark"] .phero.wf .fx small{color:#5e4637!important}
 .lvn{position:absolute;left:16px;top:16px;z-index:3;padding:7px 14px;border-radius:99px;background:#fff;color:#2b1408;font:800 14.5px var(--font-d);box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
 @media (min-width:1001px){#workshops .plans{display:grid;grid-template-columns:repeat(6,1fr)}#workshops .plan{grid-column:span 2}#workshops .plan:nth-child(4){grid-column:2/span 2}#workshops .plan:nth-child(5){grid-column:4/span 2}}
 </style>
+<style>
+/* phone-top: big photo with the words on it, one row of chips, compact fact cards */
+@media (max-width:720px){
+.phero.wf{background:#1b1236!important}
+.wf-z{aspect-ratio:1170/1228}
+.wf-z img{object-position:50% 0!important}
+.wf-g{left:56.5%;top:15.5%;width:44%;margin:-22% 0 0 -22%}.wf-k{left:56.5%;top:15.5%}
+.wf-p::after{content:"";position:absolute;inset:auto 0 -1px;height:62%;background:linear-gradient(180deg,rgba(30,19,64,0),rgba(30,19,64,.62) 42%,#1e1340 82%)}
+.wf>.wrap{margin-top:-37vw!important;padding:0 18px 4px!important;border-radius:0!important;background:linear-gradient(180deg,rgba(30,19,64,0) 0,#1e1340 30vw,#1b1236)!important}
+.wf .crumbs,.wf .phero-grid .eyebrow{display:none!important}
+.wf .phero-grid{margin:0!important}
+.phero.wf h1{font-size:clamp(24px,7.9vw,44px)!important;line-height:1.06!important;letter-spacing:-.035em;margin:0 0 12px!important;text-shadow:0 2px 18px rgba(16,8,40,.9)!important}
+.phero.wf h1 .grad{display:block;font-size:1.17em;margin-top:2px;text-shadow:none!important}
+.phero.wf .lead{font-size:16px!important;line-height:1.5!important;margin:0 0 18px!important}
+.wf .phero-grid .btn{min-height:52px;flex:1 1 0;padding-inline:12px!important;justify-content:center;white-space:nowrap;font-size:15.5px!important}
+.wf .page-nav{display:flex!important;flex-wrap:nowrap!important;gap:9px!important;margin:18px -18px 0!important;padding:2px 34px 4px 18px;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+.wf .page-nav::-webkit-scrollbar{display:none}
+.wf .page-nav a{flex:none;min-height:42px}
+.phero.wf .facts.fx{gap:10px!important;margin:18px 0 26px!important}
+.phero.wf .fx .fact{display:grid!important;grid-template-columns:46px minmax(0,1fr);align-items:center;justify-content:start;column-gap:9px;text-align:left!important;padding:12px 10px!important;border-radius:18px!important}
+.fx .fg{width:46px!important;height:44px!important;margin:0!important}
+.phero.wf .fx b{font-size:21px!important;line-height:1.1}
+.phero.wf .fx small{font-size:13px!important;line-height:1.25}
+.fx em{display:none}
+.phero.wf .wf-l{left:16px;top:16px}
+/* the round buttons wait until the two main buttons are out of their way */
+.top-cta .cl,.top-cta .wa{opacity:0;visibility:hidden;transform:translateY(20px)}
+.cl,.wa{transition:opacity .25s,transform .3s,visibility .3s}
+/* level numbers above the cards */
+.lvj{display:flex;justify-content:center;gap:10px;margin:0 0 4px}
+#workshops .lvj+.plans{margin-top:14px!important}
+.lvj button{width:46px;height:46px;border-radius:50%;background:#fff;color:#7a3a14;border:2px solid #f3cdb2;font:800 17px var(--font-d);transition:background .25s,color .25s,transform .3s cubic-bezier(.34,1.5,.64,1)}
+.lvj button.on{background:linear-gradient(135deg,#ff8a3d,#ff4f5e);color:#fff;border-color:transparent;transform:scale(1.14)}
+#workshops .plan>.ic-ph{height:230px!important}
+}
+@media (max-width:350px){.wf .phero-grid .btn{font-size:14px!important}.wf .phero-grid .btn svg{display:none}.fx .fg{display:none!important}.phero.wf .fx .fact{display:block!important}}
+@media (min-width:721px){.lvj{display:none}}
+</style>
 <section class="phero wf">
-  <div class="wf-p wm"><div class="wf-z"><picture><source media="(max-width:1000px)" srcset="images/workshops/science-show-phone.webp"><img src="images/workshops/science-show-wide.webp" srcset="images/workshops/science-show-mid.webp 1700w, images/workshops/science-show-wide.webp 2800w" sizes="100vw" alt="A TinyBots presenter shows a science experiment to a hall full of students" fetchpriority="high"></picture><i class="wf-g" aria-hidden="true"></i><i class="wf-k" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i></div></div>
+  <div class="wf-p wm"><div class="wf-z"><picture><source media="(max-width:720px)" srcset="images/workshops/science-show-tall.webp"><source media="(max-width:1000px)" srcset="images/workshops/science-show-phone.webp"><img src="images/workshops/science-show-wide.webp" srcset="images/workshops/science-show-mid.webp 1700w, images/workshops/science-show-wide.webp 2800w" sizes="100vw" alt="A TinyBots presenter shows a science experiment to a hall full of students" fetchpriority="high"></picture><i class="wf-g" aria-hidden="true"></i><i class="wf-k" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i></div></div>
   <p class="wf-l wm"><i></i>Live science show at a school</p>
   <div class="wrap" style="position:relative">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Workshops</span></nav>
@@ -2241,6 +2279,19 @@ if(st){ const lights=[...st.querySelectorAll('.lights span')];
   st.style.transition='transform .4s ease-out'; }
 
 })();
+</script>
+<script>
+/* phone-top: hide the round buttons behind the main buttons, and level numbers that follow the swipe */
+(function(){var small=matchMedia('(max-width:720px)'),btn=document.querySelector('.wf .phero-grid .btn');
+if(btn&&window.IntersectionObserver)new IntersectionObserver(function(e){document.body.classList.toggle('top-cta',small.matches&&(e[0].isIntersecting||e[0].boundingClientRect.top>innerHeight/2))},{rootMargin:'0px 0px 0px 0px'}).observe(btn);
+var row=document.querySelector('#workshops .plans');if(!row)return;
+var bar=document.createElement('div');bar.className='lvj';bar.setAttribute('role','group');bar.setAttribute('aria-label','Choose a level');
+for(var n=1;n<6;n++)bar.innerHTML+='<button type="button" aria-label="Level '+n+'">'+n+'</button>';
+row.parentNode.insertBefore(bar,row);var b=[].slice.call(bar.children),t;
+function cards(){return [].slice.call(row.querySelectorAll('.plan'))}
+function mark(){var m=row.getBoundingClientRect(),mid=m.left+m.width/2,best=0,d=1e9;if(row.scrollLeft>=row.scrollWidth-row.clientWidth-4&&row.scrollLeft>4)best=cards().length-1;else cards().forEach(function(c,i){var r=c.getBoundingClientRect(),x=Math.abs(r.left+r.width/2-mid);if(x<d){d=x;best=i}});b.forEach(function(x,i){x.classList.toggle('on',i===best);x.setAttribute('aria-pressed',i===best)})}
+b.forEach(function(x,i){x.addEventListener('click',function(){var c=cards()[i];if(c)row.scrollBy({left:c.getBoundingClientRect().left-row.getBoundingClientRect().left-18,behavior:'smooth'})})});
+row.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(mark,80)},{passive:true});mark()})();
 </script>
 <script src="interactive.js" defer></script>
 </body>
