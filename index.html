@@ -1997,11 +1997,7 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.fo
         <li><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg> Since 2012</li>
       </ul>
     </div>
-    <div class="ph-art reveal" aria-hidden="false">
-      <figure class="ph-f1"><img src="images/parents/windmill-friends.webp" alt="Two girls smiling with the solar windmills they built" width="1200" height="900"><figcaption><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg> Built by our students</figcaption></figure>
-      <figure class="ph-f2"><img src="images/parents/gripper-boy.webp" alt="A boy driving a gripper robot with his remote" width="800" height="600"></figure>
-      <figure class="ph-f3"><img src="images/parents/solar-lamp-test.webp" alt="A girl testing her solar windmill under a lamp with her trainer" width="800" height="600"></figure>
-    </div>
+    <div class="ph-stage" id="phStage"></div>
   </div>
 </section><section class="dark hs" id="p-get"><div class="bg-glow"></div>
   <div class="wrap" style="position:relative">
@@ -2197,6 +2193,8 @@ var bar=document.querySelector('.aud');if(!bar)return;
 var P={parents:document.getElementById('audParents'),schools:document.getElementById('audSchools')};
 var tabs=[].slice.call(bar.querySelectorAll('.aud-t'));
 function set(k,scroll,anim){if(!P[k])return;bar.dataset.on=k;document.documentElement.classList.toggle('aud-p',k==='parents');
+ /* one moving robot stage, shown at the top of whichever view is open */
+ var st=document.querySelector('.hero-visual'),to=k==='parents'?document.getElementById('phStage'):document.querySelector('#hero .hero-grid');if(st&&to&&st.parentNode!==to)to.appendChild(st);
  tabs.forEach(function(t){var on=t.dataset.aud===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
  Object.keys(P).forEach(function(x){P[x].hidden=(x!==k);});
  if(anim){P[k].classList.remove('aud-in');void P[k].offsetWidth;P[k].classList.add('aud-in');}
@@ -2590,7 +2588,7 @@ document.querySelectorAll('section.dark, section.phero').forEach(s=>{ const w=do
 if(!fine||reduce) return;
 
 /* ---- spotlight + grid glow under the cursor in dark sections ---- */
-document.querySelectorAll('section.dark, section.phero, .hero .stage').forEach(s=>{ const sp=document.createElement('div'); sp.className='spot'; sp.setAttribute('aria-hidden','true'); s.prepend(sp);
+document.querySelectorAll('section.dark, section.phero, #stage').forEach(s=>{ const sp=document.createElement('div'); sp.className='spot'; sp.setAttribute('aria-hidden','true'); s.prepend(sp);
   s.addEventListener('pointermove',e=>{ const r=s.getBoundingClientRect(); sp.style.setProperty('--mx',(e.clientX-r.left)+'px'); sp.style.setProperty('--my',(e.clientY-r.top)+'px'); sp.classList.add('on'); });
   s.addEventListener('pointerleave',()=>sp.classList.remove('on')); });
 
@@ -2614,7 +2612,7 @@ document.addEventListener('pointermove',e=>{ const b=e.target.closest('.btn'); i
 document.addEventListener('pointerout',e=>{ const b=e.target.closest&&e.target.closest('.btn'); if(b&&b.dataset.mag&&!b.contains(e.relatedTarget)){ b.style.transition='transform .5s cubic-bezier(.34,1.56,.64,1)'; b.style.transform=''; setTimeout(()=>b.style.transition='',500); } });
 
 /* ---- hero parallax ---- */
-const st=document.querySelector('.hero .stage');
+const st=document.querySelector('#stage');
 if(st){ const lights=[...st.querySelectorAll('.lights span')];
   document.querySelector('.hero').addEventListener('pointermove',e=>{ const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
     lights.forEach((l,i)=>l.style.transform=`translate(${x*(14+i*10)}px,${y*(10+i*8)}px)`);
