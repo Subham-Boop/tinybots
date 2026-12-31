@@ -1627,6 +1627,23 @@ html[data-theme="dark"] .phero.wf .fx .fact{background:linear-gradient(150deg,#f
 html[data-theme="dark"] .phero.wf .fx small{color:#5e4637!important}
 @media (prefers-reduced-motion:reduce){.phero.wf .fx .fact{transition:none}}
 </style>
+<style>
+/* peek: the top is shorter on laptops, so the next heading shows below it */
+@media (min-width:1001px){
+.phero.wf{padding-top:16px!important;min-height:min(700px,calc(100vh - 320px))!important;display:flex}
+.wf>.wrap{display:flex;flex-direction:column}
+.wf .phero-grid{margin:auto 0 0!important}
+.wf .phero-grid .eyebrow{margin-bottom:10px!important}
+.phero.wf h1{font-size:clamp(36px,3.5vw,56px)!important;margin-bottom:12px!important}
+.phero.wf .lead{margin-bottom:18px!important}
+.wf .page-nav{margin:18px 0 auto!important}
+.phero.wf .facts.fx{margin:18px 0 20px!important}
+.phero.wf .fx .fact{min-height:92px;padding-block:10px!important}
+#builds{padding-top:26px!important}
+.wf-z{top:calc(50% - 30.6vw)}
+}
+@media (min-width:1001px) and (max-height:820px){.wf .phero-grid .eyebrow{display:none}.phero.wf .lead{font-size:16.5px;margin-bottom:14px!important}.wf .page-nav{margin-top:14px!important}.phero.wf .facts.fx{margin:14px 0 16px!important}#builds{padding-top:18px!important}#builds .head .eyebrow{margin-bottom:8px}}
+</style>
 <section class="phero wf">
   <div class="wf-p wm"><div class="wf-z"><picture><source media="(max-width:1000px)" srcset="images/workshops/science-show-phone.webp"><img src="images/workshops/science-show-wide.webp" srcset="images/workshops/science-show-mid.webp 1700w, images/workshops/science-show-wide.webp 2800w" sizes="100vw" alt="A TinyBots presenter shows a science experiment to a hall full of students" fetchpriority="high"></picture><i class="wf-g" aria-hidden="true"></i><i class="wf-k" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i></div></div>
   <p class="wf-l wm"><i></i>Live science show at a school</p>
