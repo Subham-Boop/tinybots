@@ -120,6 +120,66 @@ window.tbSave = function (form, data, button, resume) {
   fit(); addEventListener('load', fit); addEventListener('resize', fit);
 })();
 
+/* Sparky: the chat button is a little robot. He looks around, reacts and offers help for the part being read */
+(function () {
+  var b = document.getElementById('cl'), chat = document.getElementById('chat'); if (!b || !chat || !window.openChat) return;
+  var still = matchMedia('(prefers-reduced-motion:reduce)').matches, face = b.querySelector('.face');
+  face.innerHTML = '<span class="sk-h"><img src="images/sparky-head.webp" alt="" width="235" height="205"><svg viewBox="25 40 470 410" aria-hidden="true"><rect x="133" y="220" width="254" height="161" rx="16" fill="#0b1622"/><path d="M150 232h150l-70 60h-80z" fill="#fff" opacity=".07"/><g class="sk-p"><g class="sk-e"><rect x="172" y="246" width="52" height="68" rx="22"/><rect x="296" y="246" width="52" height="68" rx="22"/></g><path class="sk-z" d="M170 288h56M294 288h56"/><path class="sk-j" d="M168 296q30-46 60 0M292 296q30-46 60 0"/></g><path class="sk-s" d="M224 338q36 24 72 0"/><path class="sk-o" d="M218 332h84q-4 36-42 36t-42-36z"/><circle class="sk-a" cx="260" cy="75" r="34"/></svg></span>';
+  var bub = document.createElement('div'); bub.className = 'sk-b'; bub.setAttribute('role', 'status'); document.body.appendChild(bub);
+  var pup = b.querySelector('.sk-p'), opened = false, hideT, sleepT, busy = 0, seen = {}, count = 0, last = Date.now(), quiet = false;
+  try { quiet = sessionStorage.getItem('tb-sk') === 'x'; } catch (e) {}
+
+  function look(x, y) { pup.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; }
+  function wake() { b.classList.remove('nap'); clearTimeout(sleepT); sleepT = setTimeout(function () { if (!chat.classList.contains('open')) { b.classList.add('nap'); hide(); } }, 45000); }
+  function hop() { if (still) return; b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); }
+  function hide() { bub.classList.remove('on'); b.classList.remove('talk'); }
+  function ask(t) {
+    var first = !opened; hide(); openChat(true);
+    if (t && first) setTimeout(function () { [].forEach.call(chat.querySelectorAll('.qr'), function (q) { q.remove(); }); window.handle(t); }, still ? 200 : 1000);
+    else if (t) { var i = document.getElementById('ci'); if (i) i.value = t; } /* chat already going: the visitor presses send */
+  }
+  function say(text, picks, ms) {
+    bub.innerHTML = '<button class="sk-x" type="button" aria-label="Close this tip">&times;</button><p>' + text + '</p>' + (picks ? '<div>' + picks.map(function (p) { return '<button type="button" data-ask="' + (p[1] || '') + '">' + p[0] + '</button>'; }).join('') + '</div>' : '');
+    bub.classList.add('on'); b.classList.add('talk'); hop(); clearTimeout(hideT); hideT = setTimeout(hide, ms || 8000);
+  }
+  bub.addEventListener('click', function (e) {
+    if (e.target.closest('.sk-x')) { quiet = true; try { sessionStorage.setItem('tb-sk', 'x'); } catch (_) {} hide(); return; }
+    var p = e.target.closest('[data-ask]'); if (p) ask(p.getAttribute('data-ask'));
+  });
+  bub.addEventListener('mouseenter', function () { clearTimeout(hideT); });
+  bub.addEventListener('mouseleave', function () { hideT = setTimeout(hide, 2500); });
+
+  /* eyes follow the mouse, and look up or down while the page moves */
+  addEventListener('mousemove', function (e) {
+    if (busy) return; busy = 1;
+    setTimeout(function () { busy = 0; }, 50);
+    var r = b.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, l = Math.hypot(x, y) || 1, k = Math.min(1, l / 120);
+    look(x / l * 20 * k, y / l * 13 * k); wake();
+  }, true);
+  var top = scrollY, backT;
+  addEventListener('scroll', function () { var d = scrollY - top; top = scrollY; if (d) look(0, d > 0 ? 12 : -12); clearTimeout(backT); backT = setTimeout(function () { look(-10, -3); }, 500); wake(); }, { passive: true });
+  function blink() { if (!document.hidden) { b.classList.add('wink'); setTimeout(function () { b.classList.remove('wink'); }, 140); } setTimeout(blink, 2600 + Math.random() * 3200); }
+  if (!still) setTimeout(blink, 2000);
+
+  var hi = [['Find a workshop', 'Workshops & ages'], ['Book a demo', 'Book a free demo'], ['Fees', 'Fees']];
+  b.addEventListener('mouseenter', function () { hop(); if (matchMedia('(hover:hover)').matches && !chat.classList.contains('open')) say('<b>Hi, I\'m Sparky!</b> What would you like to know?', hi, 6000); });
+  new MutationObserver(function () {
+    var on = chat.classList.contains('open'); b.classList.toggle('open', on);
+    if (on) { opened = true; hide(); look(-14, -11); }
+  }).observe(chat, { attributes: true, attributeFilter: ['class'] });
+
+  /* one short tip for a section, only after the visitor has stayed on it */
+  var age = [['6 to 8', '6 to 8 years'], ['9 to 11', '9 to 11 years'], ['12 to 14', '12 to 14 years']], more = [['Ask me', '']], demo = [['Book a demo', 'Book a free demo']],
+    tips = { workshops: ['How old is your child? I will find the right workshop.', age], builds: ['Your child can build these. Which age group?', age], 'p-builds': ['Your child can build these. Which age group?', age], 'p-faq': ['Have another question? Ask me.', more], faq: ['Have another question? Ask me.', more], 'school-faq': ['From a school? I can help you start.', [['For schools', 'For schools']]], book: ['I can help you book a free demo.', demo] };
+  function tip(k, a) { if (quiet || seen[k] || count > 3) return true; if (document.hidden || chat.classList.contains('open') || bub.classList.contains('on') || Date.now() - last < 12000) return; if (document.activeElement && document.activeElement.closest('form')) return; seen[k] = 1; count++; last = Date.now(); say(a[0], a[1]); }
+  if ('IntersectionObserver' in window) {
+    var now = '', t, eye = new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) { now = x.target.id; clearTimeout(t); t = setTimeout(function go() { if (now && !tip(now, tips[now])) t = setTimeout(go, 3000); }, 1800); } else if (now === x.target.id) { now = ''; clearTimeout(t); } }); }, { rootMargin: '-45% 0px -45% 0px' });
+    Object.keys(tips).forEach(function (k) { var s = document.getElementById(k); if (s) eye.observe(s); });
+  }
+  setTimeout(function () { tip('hello', ['<b>Hi, I\'m Sparky!</b> Can I help you?', hi]); }, 14000);
+  look(-10, -3); wake();
+})();
+
 /* Calm page: skip the heavy effects that follow the mouse (the robot's eyes still do) */
 (function () {
   var last = 0, small = function (e) { return !e.buttons && e.pointerType !== 'touch'; };
