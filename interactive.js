@@ -94,8 +94,8 @@ window.tbSave = function (form, data, button, resume) {
   if ('IntersectionObserver' in window) {
     var eye = new IntersectionObserver(function (list) {
       list.forEach(function (x) { x.target.classList.toggle('tb-rest', !x.isIntersecting); });
-    }, { rootMargin: '80px' });
-    [].forEach.call(document.querySelectorAll('section,footer'), function (s) { if (!s.querySelector('section')) eye.observe(s); });
+    }, { rootMargin: '300px' });
+    [].forEach.call(document.querySelectorAll('section,footer,.drones'), function (s) { if (!s.querySelector('section')) eye.observe(s); });
   }
   function rest() { root.classList.add('tb-idle'); }
   function wake() { root.classList.remove('tb-idle'); clearTimeout(timer); timer = setTimeout(rest, 4000); }

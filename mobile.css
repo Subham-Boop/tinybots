@@ -242,7 +242,7 @@ section.dark:not(.phero){padding-top:64px!important;padding-bottom:64px!importan
 /* light-page */
 .grad{animation:none!important}
 .btn::after,.bk-submit::after,.livewire::after{animation:none!important}
-.tb-rest *,.tb-rest *::before,.tb-rest *::after,.tb-idle *,.tb-idle *::before,.tb-idle *::after{animation-play-state:paused!important}
+.tb-rest .sp-track,.tb-rest .sp-track *,.tb-rest .inv-kid *,.ft.tb-rest *{animation-play-state:paused!important}
 .tilt:not(.tilting){will-change:auto}
 .tilt:not(.tilting)>.glare{display:none}
 .header-in,.sbar,.stage-tag,.hs-online .scr{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -274,8 +274,8 @@ body,html[data-theme="dark"] body{background-image:none!important}
 html[data-theme="dark"] .header-in{background:#1d1009!important}
 .reveal,.stagger>*,.wr .wi{opacity:1!important;transform:none!important;transition:none!important}
 .stage .lights span{filter:none!important;border-radius:0!important;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
-.tb-move body *{transition:none!important}
-.tb-move main,.tb-move section{pointer-events:none!important}
+#progress{width:100%!important;transform:scaleX(0);transform-origin:0 50%;transition:none!important}
+.tb-rest .drone,.tb-rest .stage,.tb-rest .hs-since,.tb-rest .ul-car,.tb-rest .inv-kid,.ft.tb-rest .ft-pic,.tb-rest .bk-bot,.tb-rest .fq-r{visibility:hidden} .tilt{transform-style:flat!important}
 
 /* grid-back: blueprint lines stay still behind the page, so scrolling does not redraw them */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;will-change:transform;background:url(images/brand/grid-light.webp) center top/1200px 1800px}
