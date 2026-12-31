@@ -840,3 +840,10 @@ html[data-theme="dark"] .jp input:checked+span{background:linear-gradient(135deg
 
 /* parents-stage: the parents view shows the same moving robot project as the schools view */
 .ph-stage{min-width:0;position:relative}
+
+/* four student projects in "Things Your Child Can Build" */
+.ph-build:nth-child(4) .ph-bi{background:radial-gradient(circle at 50% 40%,#f3fff0,#bfe6b8)}
+@media (min-width:1101px){#p-builds .ph-builds{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:721px) and (max-width:1100px){#p-builds .ph-builds{grid-template-columns:1fr 1fr}}
+#p-builds .ph-bi{aspect-ratio:1/1}
+#p-builds .ph-bi img{padding:14px!important}
