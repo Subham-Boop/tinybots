@@ -837,3 +837,12 @@ html[data-theme="dark"] .jp input:checked+span{background:linear-gradient(135deg
 #students .hs-stb p+ul{margin-top:14px}
 #students .hs-shop .hs-tag{top:auto;bottom:14px;background:rgba(20,8,2,.82)}
 @media (max-width:720px){#students .hs-online{aspect-ratio:auto;height:215px!important}}
+
+/* parents-photos: one large photo and two below, nothing overlaps */
+.ph-art{height:auto!important;display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;width:100%;margin:0 auto}
+.ph-art figure{position:relative!important;inset:auto!important;width:auto!important;height:auto!important;aspect-ratio:4/3;transform:none!important;border-width:5px}
+.ph-art .ph-f1{grid-column:1/-1}
+.ph-art figure:hover{transform:translateY(-4px)!important}
+.ph-f1 figcaption{position:absolute;left:14px;bottom:14px;display:inline-flex;gap:6px;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.95);font:700 14px var(--font-d);color:#2b1a10}
+.ph-f1 figcaption .i{color:#d9480f}
+@media (max-width:720px){.ph-art{gap:10px}.ph-art figure{border-width:4px;border-radius:18px}}
