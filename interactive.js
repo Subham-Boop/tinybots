@@ -161,3 +161,9 @@ window.tbSave = function (form, data, button, resume) {
   try { who = localStorage.getItem('tb-aud') || ''; } catch (e) {}
   if (page === 'labs' || (page !== 'schools' && who === 'parents')) document.documentElement.classList.add('aud-p');
 })();
+
+/* Pictures stay in place: no faded copy follows the mouse when someone drags on them */
+document.addEventListener('dragstart', function (e) {
+  var t = e.target;
+  if (t && t.closest && t.closest('img,a,svg,picture')) e.preventDefault();
+});
