@@ -824,3 +824,6 @@ html[data-theme="dark"] .jp input:checked+span{background:linear-gradient(135deg
 .header .nav,.header.scrolled .nav{height:72px!important;transition:none!important}
 .header .logo-img,.header.scrolled .logo-img{height:52px!important;transition:none!important}
 @media (max-width:720px){.header .nav,.header.scrolled .nav{height:64px!important}.header .logo-img,.header.scrolled .logo-img{height:42px!important}}
+
+/* ways-last: this section sits at the end of the page, for parents only */
+html:not(.aud-p) #p-ways{display:none!important}
