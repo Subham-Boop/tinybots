@@ -162,8 +162,9 @@ window.tbSave = function (form, data, button, resume) {
   if (page === 'labs' || (page !== 'schools' && who === 'parents')) document.documentElement.classList.add('aud-p');
 })();
 
-/* Pictures stay in place: no faded copy follows the mouse when someone drags on them */
+/* Pictures stay in place: nothing on the page can be dragged around with the mouse */
 document.addEventListener('dragstart', function (e) {
   var t = e.target;
-  if (t && t.closest && t.closest('img,a,svg,picture')) e.preventDefault();
-});
+  if (t && t.closest && t.closest('input,textarea')) return;
+  e.preventDefault();
+}, true);
