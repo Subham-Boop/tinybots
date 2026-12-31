@@ -1753,7 +1753,7 @@ if(still||!window.IntersectionObserver)return;var o=new IntersectionObserver(fun
 #workshops .head .eyebrow{margin-bottom:10px}
 #workshops .plans{margin-top:20px!important;gap:14px!important}
 #workshops .plan{padding:14px 15px 13px!important;border-radius:20px}
-#workshops .plan>.ic-ph{width:calc(100% + 30px);height:clamp(104px,15vh,150px)!important;aspect-ratio:auto!important;margin:-14px -15px 12px!important;object-fit:cover}
+#workshops .plan>.ic-ph{width:calc(100% + 30px);height:clamp(120px,18vh,172px)!important;aspect-ratio:auto!important;margin:-14px -15px 12px!important;object-fit:cover}
 #workshops .lvn{left:10px;top:10px;padding:5px 11px;font-size:13px}
 #workshops .plan .ribbon{top:10px;right:10px;font-size:0!important;gap:0;padding:6px!important}
 #workshops .plan h3{font-size:19px;margin:0 0 3px}
@@ -1769,7 +1769,11 @@ if(still||!window.IntersectionObserver)return;var o=new IntersectionObserver(fun
 #workshops .plan .foot .link{font-size:13.5px}
 }
 @media (min-width:1181px){#workshops .plans{grid-template-columns:repeat(5,minmax(0,1fr))!important}#workshops .plan:nth-child(n){grid-column:auto!important}}
-@media (min-width:1181px) and (max-height:820px){#workshops{padding-top:16px!important}#workshops .head .eyebrow{display:none}#workshops .plans{margin-top:14px!important}#workshops .plan>.ic-ph{height:84px!important;margin-bottom:9px!important}#workshops .plan .sub{min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#workshops .plan .take{margin:8px 0;padding:6px 9px}#workshops .plan .foot .btn{height:36px}}
+@media (min-width:1181px) and (max-height:820px){#workshops{padding-top:16px!important}#workshops .head .eyebrow{display:none}#workshops .plans{margin-top:14px!important}#workshops .plan>.ic-ph{height:100px!important;margin-bottom:9px!important}#workshops .plan .sub{min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#workshops .plan .take{margin:8px 0;padding:6px 9px}#workshops .plan .foot .btn{height:36px}}
+</style>
+<style>
+/* levels-photos: keep faces and projects in view */
+#workshops .plan:nth-child(1)>.ic-ph{object-position:50% 64%!important}#workshops .plan:nth-child(2)>.ic-ph{object-position:50% 40%!important}#workshops .plan:nth-child(3)>.ic-ph{object-position:50% 45%!important}#workshops .plan:nth-child(4)>.ic-ph{object-position:50% 60%!important}#workshops .plan:nth-child(5)>.ic-ph{object-position:50% 25%!important}
 </style>
 <section id="workshops">
   <div class="wrap">
@@ -1980,7 +1984,7 @@ showBuild(0);
 /* ===== PLANS ===== */
 let mode='weekend';
 function renderPlans(){ $('#plans').innerHTML=PLANS.map((p,n)=>`<article class="plan card ${p.pop?'pop':''}"><span class="lvn">Level ${n+1}</span>${p.pop?`<span class="badge ribbon" style="background:var(--grad);color:#fff">${I('star','i-sm i-fill')} Most popular</span>`:''}
-  <img class="ic-ph" src="images/closeups/${p.pic}.webp" alt="A project from ${p.name}" loading="lazy">
+  <img class="ic-ph" src="images/levels/level-${n+1}.webp" alt="Students at a ${p.name} project" loading="lazy">
   <h3>${p.name}</h3><div class="sub">${p.age} · ${p.sub}</div>
   <div class="price"><b>First class free</b></div>
   <div class="meta"><div>${I('calendar','i-sm')} ${p.sched[mode][0]} · ${p.sched[mode][1]}</div><div>${I('clock','i-sm')} Ask us for the next batch date</div><div>${I('users','i-sm')} Up to 12 kids per batch</div></div>
