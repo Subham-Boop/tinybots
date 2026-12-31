@@ -841,9 +841,19 @@ html[data-theme="dark"] .jp input:checked+span{background:linear-gradient(135deg
 /* parents-stage: the parents view shows the same moving robot project as the schools view */
 .ph-stage{min-width:0;position:relative}
 
-/* four student projects in "Things Your Child Can Build" */
+/* four student projects in "Things Your Child Can Build": 3D models that pop out of their cards */
 .ph-build:nth-child(4) .ph-bi{background:radial-gradient(circle at 50% 40%,#f3fff0,#bfe6b8)}
 @media (min-width:1101px){#p-builds .ph-builds{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:721px) and (max-width:1100px){#p-builds .ph-builds{grid-template-columns:1fr 1fr}}
-#p-builds .ph-bi{aspect-ratio:1/1}
-#p-builds .ph-bi img{padding:14px!important}
+#p-builds .ph-build{overflow:visible;position:relative;outline:none;cursor:zoom-in}
+#p-builds .ph-bi{aspect-ratio:1/1;overflow:visible;border-radius:var(--r-md) var(--r-md) 0 0;border:6px solid var(--surface);border-bottom:0}
+#p-builds .ph-bi img{padding:8px!important;transition:transform .6s cubic-bezier(.34,1.45,.64,1)}
+#p-builds .ph-build:hover,#p-builds .ph-build:focus{z-index:5}
+#p-builds .ph-build:hover .ph-bi img,#p-builds .ph-build:focus .ph-bi img{transform:scale(1.22) translateY(-7%) rotate(-3deg)}
+#p-builds .ph-builds.in .ph-bi img{animation:popin .9s cubic-bezier(.34,1.45,.64,1) backwards}
+#p-builds .ph-build:nth-child(2) .ph-bi img{animation-delay:.12s!important}
+#p-builds .ph-build:nth-child(3) .ph-bi img{animation-delay:.24s!important}
+#p-builds .ph-build:nth-child(4) .ph-bi img{animation-delay:.36s!important}
+@keyframes popin{from{transform:scale(.55) rotate(9deg)}}
+@media (max-width:720px){#p-builds .ph-builds{padding-top:34px!important;margin-top:-20px}#p-builds .ph-build:hover .ph-bi img,#p-builds .ph-build:focus .ph-bi img{transform:scale(1.13) translateY(-5%) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){#p-builds .ph-bi img{animation:none!important;transition:none}}
