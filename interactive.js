@@ -228,3 +228,15 @@ document.addEventListener('dragstart', function (e) {
   if (t && t.closest && t.closest('input,textarea')) return;
   e.preventDefault();
 }, true);
+
+/* picture-retry: if a photo fails to load, try it again by itself */
+(function () {
+  function retry(i) {
+    var n = +(i.dataset.retry || 0);
+    if (n > 2 || !i.getAttribute('src')) return;
+    i.dataset.retry = n + 1;
+    setTimeout(function () { i.src = i.getAttribute('src'); }, [1000, 4000, 10000][n]);
+  }
+  document.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'IMG') retry(e.target); }, true);
+  [].forEach.call(document.images, function (i) { if (i.complete && !i.naturalWidth) retry(i); });
+})();
