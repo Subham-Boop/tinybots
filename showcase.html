@@ -1465,7 +1465,12 @@ img,svg,video{max-width:100%}
 @media (prefers-reduced-motion:reduce){.ul-car{animation:none;left:auto;right:0}}
 .combo .btn{white-space:nowrap}
 </style>
-<link rel="stylesheet" href="mobile.css"></head>
+<link rel="stylesheet" href="mobile.css"><style>
+/* videos-grid: three in a row on laptops; on phones one large, then two in a row */
+@media (min-width:721px){.gal .ph[data-c="videos"]{grid-column:span 2!important}}
+@media (max-width:720px){.gal .ph[data-c="videos"],.gal .ph[data-c="videos"].vs{grid-column:span 3!important;aspect-ratio:1!important;height:auto!important}.gal .gal-h+.ph[data-c="videos"]{grid-column:1/-1!important;aspect-ratio:4/3!important}.gal .ph[data-c="videos"] .cap{position:static}.gal .ph[data-c="videos"] .cap>span:first-child{position:absolute;left:12px;right:12px;bottom:11px;z-index:2}.gal .ph[data-c="videos"] .vbadge{position:absolute;right:9px;top:9px;z-index:2;background:rgba(25,10,4,.72);color:#fff}}
+</style>
+</head>
 <body class="pre" data-page="showcase">
 <a href="#book" class="sr-only">Skip to booking</a>
 <div class="progress" id="progress"></div>
@@ -1778,8 +1783,30 @@ const GAL=[
  {c:"events",bg:"#2a1a10",img:"images/moments/science-park-session.webp",th:"images/thumbs/science-park-session.webp",t:"Workshop at Pimpri Chinchwad Science Park",d:"Hands-on session"},
  {c:"events",bg:"#2a1a10",img:"images/moments/kit-event.webp",t:"Building kits together at a live event",d:"Kids activity"},
  {c:"events",bg:"#2a1a10",img:"images/moments/bootcamp.webp",t:"Showing projects at the Diwali bootcamp",d:"Bootcamp"},
+ {c:"videos",bg:"#1d140d",img:"images/thumbs/video-hydraulic-arms.webp",t:"Moving their hydraulic arms",d:"Hydraulics",v:"0:13",mp4:"videos/hydraulic-arms.mp4"},
+ {c:"videos",bg:"#1d140d",img:"images/thumbs/video-scribble-bots.webp",t:"Scribble bots that draw",d:"Motors and motion",v:"0:19",mp4:"videos/scribble-bots.mp4"},
+ {c:"videos",bg:"#1d140d",img:"images/thumbs/video-button-circuit.webp",t:"Testing his button circuit",d:"Arduino project",v:"0:15",mp4:"videos/button-circuit.mp4"},
+ {c:"videos",bg:"#1d140d",img:"images/thumbs/video-bottle-vacuum.webp",t:"Cleaning up with bottle vacuums",d:"Motors and air",v:"0:27",mp4:"videos/bottle-vacuum.mp4"},
+ {c:"videos",bg:"#1d140d",img:"images/thumbs/video-line-robots.webp",t:"Robots that follow a line",d:"Sensors and motors",v:"0:10",mp4:"videos/line-robots.mp4"},
+ {c:"videos",bg:"#1d140d",img:"images/thumbs/video-solar-boat.webp",t:"Sailing a solar boat",d:"Solar energy",v:"0:09",mp4:"videos/solar-boat.mp4"},
+ {c:"videos",bg:"#1d140d",img:"images/thumbs/video-phone-robot.webp",t:"Driving a robot from a phone",d:"Robot car",v:"0:20",pos:"12% 50%",mp4:"videos/phone-robot.mp4"},
+ {c:"videos",bg:"#1d140d",img:"images/thumbs/video-balloon-race.webp",t:"Balloon car race",d:"Air power",v:"0:09",mp4:"videos/balloon-race.mp4"},
+ {c:"videos",bg:"#1d140d",img:"images/thumbs/video-electric-sharpener.webp",t:"His own electric sharpener",d:"Motors and motion",v:"0:12",mp4:"videos/electric-sharpener.mp4"},
+ {c:"videos",bg:"#1d140d",img:"images/thumbs/video-remote-robot.webp",t:"Moving a robot by remote",d:"Walking robot",v:"0:20",pos:"72% 50%",mp4:"videos/remote-robot.mp4"},
+ {c:"videos",bg:"#1d140d",img:"images/thumbs/video-smoke-alarm.webp",t:"Testing a smoke alarm circuit",d:"Sensors",v:"0:18",mp4:"videos/smoke-alarm.mp4"},
+ {c:"videos",bg:"#1d140d",img:"images/thumbs/video-remote-cars.webp",t:"Driving wired remote cars",d:"Robot car",v:"0:08",mp4:"videos/remote-cars.mp4"},
  {c:"videos",bg:"#1d140d",img:"images/thumbs/lift-model.webp",t:"Working their hydraulic lifts",d:"Hydraulics",v:"0:31",mp4:"videos/lift-model.mp4"},
  {c:"videos",bg:"#1d140d",img:"images/thumbs/drill-machine.webp",t:"Using the drill machine",d:"Workshop tools",v:"0:27",mp4:"videos/drill-machine.mp4"},
+ {c:"videos",s:"vs",bg:"#1d140d",img:"images/thumbs/video-touch-free.webp",t:"Touch-free dispenser he built",d:"Sensors",v:"0:10",pos:"50% 14%",mp4:"videos/touch-free.mp4"},
+ {c:"videos",s:"vs",bg:"#1d140d",img:"images/thumbs/video-auto-box.webp",t:"Testing his smart box",d:"Sensors and motors",v:"0:15",pos:"50% 45%",mp4:"videos/auto-box.mp4"},
+ {c:"videos",s:"vs",bg:"#1d140d",img:"images/thumbs/video-class-drive.webp",t:"Steering a robot in class",d:"Robot car",v:"0:16",pos:"50% 75%",mp4:"videos/class-drive.mp4"},
+ {c:"videos",s:"vs",bg:"#1d140d",img:"images/thumbs/video-syringe-water.webp",t:"Moving water with syringes",d:"Hydraulics",v:"0:11",pos:"50% 60%",mp4:"videos/syringe-water.mp4"},
+ {c:"videos",s:"vs",bg:"#1d140d",img:"images/thumbs/video-solar-car.webp",t:"Solar car in the sun",d:"Solar energy",v:"0:15",pos:"50% 38%",mp4:"videos/solar-car.mp4"},
+ {c:"videos",s:"vs",bg:"#1d140d",img:"images/thumbs/video-boat-float.webp",t:"A motor boat on water",d:"Motors and motion",v:"0:18",pos:"50% 20%",mp4:"videos/boat-float.mp4"},
+ {c:"videos",s:"vs",bg:"#1d140d",img:"images/thumbs/video-bottle-gripper.webp",t:"Gripper lifts a bottle",d:"Robotic gripper",v:"0:25",pos:"50% 62%",mp4:"videos/bottle-gripper.mp4"},
+ {c:"videos",s:"vs",bg:"#1d140d",img:"images/thumbs/video-touch-circuit.webp",t:"Copper tape touch switch",d:"Electric circuits",v:"0:27",pos:"50% 14%",mp4:"videos/touch-circuit.mp4"},
+ {c:"videos",s:"vs",bg:"#1d140d",img:"images/thumbs/video-clap-circuit.webp",t:"Clapping to test his circuit",d:"Sensors",v:"0:13",pos:"50% 12%",mp4:"videos/clap-circuit.mp4"},
+ {c:"videos",s:"vs",bg:"#1d140d",img:"images/thumbs/video-crane-arms.webp",t:"Lifting with hydraulic cranes",d:"Hydraulics",v:"0:09",pos:"50% 62%",mp4:"videos/crane-arms.mp4"},
  {c:"videos",s:"vs",bg:"#1d140d",img:"images/thumbs/balloon-car.webp",t:"Launching a balloon car",d:"Air power",v:"0:08",mp4:"videos/balloon-car.mp4"},
  {c:"videos",s:"vs",bg:"#1d140d",img:"images/full/video-centre-gripper.webp",th:"images/thumbs/video-centre-gripper.webp",t:"Testing her robotic gripper",d:"0:21 video · opens on Google Maps",v:"0:21",href:GMAPS},
  {c:"videos",s:"vs",bg:"#1d140d",img:"images/full/video-students-session.webp",th:"images/thumbs/video-students-session.webp",t:"Students at a TinyBots session",d:"0:15 video · opens on Google Maps",v:"0:15",href:GMAPS},
