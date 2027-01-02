@@ -1517,13 +1517,41 @@ img,svg,video{max-width:100%}
 
 <main id="top">
 <!-- PAGE HERO -->
+<style>
+/* school-video: a short video at the top, tall, so nothing is cut, with the four facts beside it */
+.sv{min-width:0;display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:16px;align-items:stretch;max-width:580px;margin-left:auto}
+.sv-v{position:relative;aspect-ratio:3/4;container-type:inline-size;border-radius:26px;overflow:hidden;background:#1d0f07;border:1px solid rgba(255,200,150,.28);box-shadow:0 34px 60px -28px rgba(0,0,0,.85),0 0 0 7px rgba(255,255,255,.05)}
+.sv-v video{display:block;width:100%;height:100%;object-fit:cover}
+.sv-v::after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(180deg,rgba(20,8,2,0),rgba(20,8,2,.68));pointer-events:none}
+.sv-t{position:absolute;left:16px;top:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:rgba(30,13,5,.82);color:#fff;font:700 14px var(--font-d)}
+.sv-t i{width:9px;height:9px;border-radius:50%;background:#ff8a3d}
+.sv-p{position:absolute;right:14px;bottom:14px;z-index:3;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.94);color:#24140b;cursor:pointer;transition:transform .25s}
+.sv-p:hover{transform:scale(1.08)}.sv-p svg{width:22px;height:22px;fill:currentColor}.sv-p .pl,.sv-p.off .pa{display:none}.sv-p.off .pl{display:block}
+.sv-s{position:absolute;right:70px;bottom:14px;z-index:3;height:46px;padding:0 16px 0 12px;border-radius:99px;display:inline-flex;align-items:center;gap:6px;background:#ffb627;color:#24140b;font:800 15px var(--font-d);cursor:pointer}.sv-s svg{width:22px;height:22px;fill:currentColor}.sv-s:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sv-a{position:absolute;left:16px;bottom:14px;z-index:3;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 16px;border-radius:99px;background:rgba(30,13,5,.82);color:#fff;font:700 15px var(--font-d);text-decoration:none}
+.sv-a span{transition:transform .25s}.sv-a:hover span{transform:translateX(5px)}
+.sv-p:focus-visible,.sv-a:focus-visible{outline:3px solid #ffd45e;outline-offset:3px;border-radius:99px}
+.phero .sv .facts{grid-template-columns:1fr!important;grid-auto-rows:1fr;gap:12px;margin:0}
+.phero .sv .fact{padding:12px 8px!important;text-align:center;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.phero .sv .fact .tile-ic{display:none}
+.phero .sv .fact b{margin:0!important;font-size:clamp(17px,1.25vw,22px)!important;white-space:nowrap}
+.phero .sv .fact small{display:block;font-size:13px!important;line-height:1.3}
+@media (min-width:1081px){.phero-grid:has(.sv){grid-template-columns:1.08fr .92fr}}
+@media (max-width:1080px){.sv{margin-left:0}}
+@media (min-width:1081px){.sv{--w:clamp(300px,calc((100vh - 330px)*.75),390px);grid-template-columns:var(--w) minmax(0,1fr);max-width:calc(var(--w) + 176px)}}
+@media (max-width:560px){.sv{grid-template-columns:1fr}.sv-v{border-radius:20px}.sv-t{left:12px;top:12px;font-size:13px}.sv-p{right:10px;bottom:10px}.sv-s{right:64px;bottom:10px;font-size:14px}
+.phero .sv .facts{grid-template-columns:1fr 1fr!important}.phero .sv .fact b{font-size:20px!important}}
+.sv-a{left:10px!important;bottom:10px!important;padding:0 12px!important;font-size:13px!important}.sv-p{right:10px!important;bottom:10px!important}.sv-s{right:64px!important;bottom:10px!important;font-size:14px!important}
+@container (max-width:325px){.sv-a{display:none}}
+</style>
 <section class="phero">
   <div class="bg-glow"></div><div class="grid-lines"></div>
   <div class="wrap" style="position:relative">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>Schools</span></nav>
     <div class="phero-grid">
       <div><span class="eyebrow"><span class="dot"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span>Schools</span><h1>Hands-on science labs, <span class="grad">built for your school.</span></h1><p class="lead">Syllabus-linked workshops, science-week events and lab setup, run by trained instructors with every kit included and a build for every child.</p><div class="ctas"><a href="#schools" class="btn btn-primary">Request a workshop <svg class="i i-sm arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a href="downloads/TinyBots-Robotics-STEM-Brochure.pdf" download="TinyBots-Robotics-STEM-Brochure.pdf" data-brochure class="btn btn-light"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Download school brochure</a></div></div>
-      <div class="facts"><div class="fact"><span class="tile-ic" style="color:#a5b4fc;width:42px;height:42px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><b>30+</b><small>Schools associated</small></div><div class="fact"><span class="tile-ic" style="color:#ffd166;width:42px;height:42px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><b>25,000+</b><small>Students reached</small></div><div class="fact"><span class="tile-ic" style="color:#5eead4;width:42px;height:42px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></span><b>Grades 2–12</b><small>Structured curricula</small></div><div class="fact"><span class="tile-ic" style="color:#fda4af;width:42px;height:42px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span><b>2012</b><small>Established</small></div></div>
+      <div class="sv"><div class="sv-v"><video id="svV" muted loop playsinline preload="none" poster="images/thumbs/schools-machine.webp" data-src="videos/schools-machine.mp4" aria-label="A student explains the touch-free water machine he built: when he puts his hand under it, water comes out"></video><span class="sv-t"><i></i>He built this. Listen!</span><button type="button" class="sv-s" id="svS" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 8.500a5 5 0 0 1 0 7M18.500 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Hear him</span></button><button type="button" class="sv-p" id="svP" aria-label="Pause video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="pl" d="M8 5v14l11-7z"/></svg></button><a class="sv-a" href="showcase.html#gallery">See all videos <span aria-hidden="true">&rarr;</span></a></div>
+<div class="facts"><div class="fact"><span class="tile-ic" style="color:#a5b4fc;width:42px;height:42px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><b>30+</b><small>Schools associated</small></div><div class="fact"><span class="tile-ic" style="color:#ffd166;width:42px;height:42px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><b>25,000+</b><small>Students reached</small></div><div class="fact"><span class="tile-ic" style="color:#5eead4;width:42px;height:42px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></span><b>Grades 2–12</b><small>Structured curricula</small></div><div class="fact"><span class="tile-ic" style="color:#fda4af;width:42px;height:42px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span><b>2012</b><small>Established</small></div></div></div>
     </div>
     <nav class="page-nav" aria-label="On this page"><a href="#offer"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 8-9-5-9 5v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg> What we offer</a><a href="#fit"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6z"/></svg> Find your fit</a><a href="#learn"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg> What students learn</a><a href="#projects"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3-3a2 2 0 0 0-3 0L6 21"/></svg> Student projects</a><a href="#school-faq"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> Questions</a></nav>
   </div>
@@ -1705,6 +1733,21 @@ html[data-theme="dark"] .kq-1{background:#ff7a2f;color:#24140b}
     </div>
 </section>
 
+<script>
+/* school-video: silent, plays only while it can be seen; visitors can pause it or turn on the voices */
+(function(){var v=document.getElementById('svV'),p=document.getElementById('svP'),b=document.getElementById('svS'),snd=false;if(!v||!p||!b)return;
+var stop=matchMedia('(prefers-reduced-motion:reduce)').matches||!!(navigator.connection&&navigator.connection.saveData),seen=false;
+function show(){p.classList.toggle('off',v.paused);p.setAttribute('aria-label',v.paused?'Play video':'Pause video')}
+function go(){if(seen&&!stop&&!document.hidden){if(!v.src)v.src=v.dataset.src;v.muted=!snd;var r=v.play();if(r)r.catch(show)}else v.pause()}
+v.addEventListener('play',show);v.addEventListener('pause',show);
+p.addEventListener('click',function(){stop=!v.paused;seen=true;go()});
+function sound(on){snd=on;v.loop=!on;v.muted=!on;b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?'Sound off':'Hear him'}
+/* voices start from the beginning, play once, then the video goes back to silent */
+b.addEventListener('click',function(){var on=!snd;sound(on);if(on){stop=false;seen=true;if(v.readyState)v.currentTime=0;go()}});
+v.addEventListener('ended',function(){sound(false);go()});
+document.addEventListener('visibilitychange',go);
+if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;go()},{threshold:.25}).observe(v);else{seen=true;go()}show()})();
+</script>
 </main>
 
 <div class="vm2" id="vm2" hidden role="dialog" aria-modal="true" aria-label="Video player"><button class="gl-x" id="vm2X" aria-label="Close video"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div><video id="vm2V" controls playsinline preload="metadata"></video><p id="vm2T"></p></div></div>

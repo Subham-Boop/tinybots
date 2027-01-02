@@ -201,14 +201,19 @@ window.tbSave = function (form, data, button, resume) {
     });
     list.forEach(function (a) { if (a.playState === 'running') a.pause(); });
   }
+  /* cool-laptop: while the page rests, only the whole drone and the whole car move (cheap); their small parts
+     (rotors, lights, wheels) wait, and everything stops when another window is in use or nobody touches the page for a minute */
+  var MAIN = '.drone,.bob,.ul-car,.fq-r img', seen = Date.now(), away = false;
+  ['pointerover', 'pointerdown', 'scroll', 'keydown', 'touchstart', 'focus'].forEach(function (e) { addEventListener(e, function () { seen = Date.now(); away = false; }, { passive: true, capture: true }); });
+  addEventListener('blur', function () { away = true; });
   setInterval(function () {
-    if (document.hidden) return;
+    if (document.hidden || away || Date.now() - seen > 60000) return;
     /* drones-fly: only the drones keep going while the rest of the page is resting */
     var calm = root.classList.contains('tb-idle') || root.classList.contains('tb-move');
     if (n++ % 20 === 0) scan();
     list.forEach(function (a) {
       var el = a.effect.target;
-      if ((calm && !el.closest(KEEP)) || el.closest('.tb-rest')) return;
+      if ((calm && (!el.closest(KEEP) || (!el.matches(MAIN) && n % 6))) || el.closest('.tb-rest')) return;
       a.currentTime = (a.currentTime || 0) + STEP;
     });
   }, STEP);
@@ -239,4 +244,13 @@ document.addEventListener('dragstart', function (e) {
   }
   document.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'IMG') retry(e.target); }, true);
   [].forEach.call(document.images, function (i) { if (i.complete && !i.naturalWidth) retry(i); });
+})();
+
+/* phone-easy: on phones the round buttons wait until the main buttons at the top have moved away (Home and Workshops have their own) */
+(function () {
+  var c = document.querySelector('.phero .ctas'), small = matchMedia('(max-width:720px)'), t;
+  if (!c || document.querySelector('.hw,.lvj')) return;
+  function check() { t = 0; document.body.classList.toggle('top-cta', small.matches && c.getBoundingClientRect().bottom > 70); }
+  addEventListener('scroll', function () { if (!t) t = setTimeout(check, 120); }, { passive: true });
+  addEventListener('resize', check); check();
 })();
