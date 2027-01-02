@@ -1610,15 +1610,6 @@ html:not([data-theme="dark"]) .hm-st .stage .d5 line,html:not([data-theme="dark"
 <a href="#book" class="sr-only">Skip to booking</a>
 <div class="progress" id="progress"></div>
 
-<!-- ANNOUNCEMENT -->
-<div class="announce" id="announce" role="region" aria-label="Announcement">
-  <div class="wrap">
-    <span><b>Robotics, STEM &amp; Skill Education</b><span class="hide-sm"> partner for schools, since 2012</span></span>
-    <a href="#book" data-bk-open="biz"><span class="hide-xs">Schedule a </span>School Demo <svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-    <button class="close" id="annClose" aria-label="Dismiss announcement"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  </div>
-</div>
-
 <!-- HEADER -->
 <header class="header" id="header">
   <div class="header-in">
@@ -2420,13 +2411,6 @@ addEventListener('load',()=>{ $$('.h-anim').forEach((e,i)=>e.style.transitionDel
 const eyes=$('#eyes');
 addEventListener('mousemove',e=>{ if(reduce||!eyes) return; const r=$('#bot').getBoundingClientRect(); const dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height/2))/r.height; eyes.setAttribute('transform',`translate(${Math.max(-7,Math.min(7,dx*12))},${Math.max(-5,Math.min(5,dy*10))})`); });
 $('#bot').addEventListener('click',()=>$('#bot svg').animate([{transform:'rotate(0)'},{transform:'rotate(-6deg)'},{transform:'rotate(6deg)'},{transform:'rotate(0)'}],{duration:600}));
-
-/* ===== ANNOUNCEMENT ===== */
-const annEnd=new Date(); annEnd.setDate(annEnd.getDate()+12); annEnd.setHours(20,0,0,0);
-function annTick(){ const d=Math.max(0,annEnd-new Date()); $('#annCd').textContent=`${Math.floor(d/864e5)}d ${String(Math.floor(d/36e5)%24).padStart(2,'0')}h ${String(Math.floor(d/6e4)%60).padStart(2,'0')}m`; }
-annTick(); setInterval(annTick,30000);
-try{ if(localStorage.getItem('mtb-ann')==='x') $('#announce').remove(); }catch(e){}
-$('#annClose')?.addEventListener('click',()=>{ $('#announce').remove(); try{localStorage.setItem('mtb-ann','x')}catch(e){} });
 
 /* ===== AUDIENCE ===== */
 function setAud(){}
