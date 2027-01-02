@@ -1465,7 +1465,139 @@ img,svg,video{max-width:100%}
 @media (prefers-reduced-motion:reduce){.ul-car{animation:none;left:auto;right:0}}
 .combo .btn{white-space:nowrap}
 </style>
-<link rel="stylesheet" href="mobile.css"></head>
+<link rel="stylesheet" href="mobile.css"><style>
+/* home-photo: the science show photo is the top of the Home page */
+.aud-wrap{padding:0!important}
+#hero.hw{position:relative;display:flex;padding:26px 0 24px!important;min-height:min(780px,calc(100vh - 250px));background:#2a130b;color:#fff;overflow:hidden!important;clip-path:none!important}
+.hw>.wrap{position:relative;z-index:3;display:flex;flex-direction:column}
+html:not(.aud-p) .hw .hw-p,html.aud-p .hw .hw-s{display:none!important}
+.hw-p1{position:absolute;inset:0;overflow:hidden}
+.hw .wf-z{position:absolute;left:0;right:0;top:calc(50% - 31.5vw);aspect-ratio:2200/1485;transform-origin:71% 30.8%;animation:wfZoom 9s cubic-bezier(.2,.6,.2,1)}
+@keyframes wfZoom{from{transform:scale(1.07)}to{transform:none}}
+.hw .wf-z img{display:block;width:100%;height:100%;object-fit:cover}
+.hw::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(38,16,9,.95) 0,rgba(42,18,10,.88) 28%,rgba(46,20,12,.6) 43%,rgba(46,20,12,.1) 57%,rgba(46,20,12,0) 63%),linear-gradient(0deg,rgba(30,12,6,.62) 0,rgba(30,12,6,0) 30%)}
+.hw .drones{z-index:2}
+.wf-g{position:absolute;left:71%;top:30.8%;width:17%;aspect-ratio:1;margin:-8.5% 0 0 -8.5%;border-radius:50%;background:radial-gradient(circle,rgba(255,240,190,.9) 0,rgba(255,200,90,.42) 18%,rgba(255,150,50,.14) 40%,rgba(255,130,40,0) 66%);animation:wfGlow 3.2s ease-in-out infinite}
+@keyframes wfGlow{0%,100%{opacity:.62;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+.wf-k{position:absolute;left:71%;top:30.8%}
+.wf-k b{position:absolute;width:7px;height:7px;margin:-3px;border-radius:50%;background:#ffe08a;box-shadow:0 0 12px 3px rgba(255,190,70,.8);opacity:0;animation:wfSpark 4s ease-out infinite}
+.wf-k b:nth-child(1){--x:-90px;--y:-80px}.wf-k b:nth-child(2){--x:70px;--y:-110px;animation-delay:.8s}.wf-k b:nth-child(3){--x:130px;--y:-30px;animation-delay:1.6s}.wf-k b:nth-child(4){--x:-40px;--y:-130px;animation-delay:2.4s}.wf-k b:nth-child(5){--x:100px;--y:50px;animation-delay:3.2s}
+@keyframes wfSpark{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+.hw .wf-l{position:absolute;z-index:3;right:26px;top:24px;margin:0;display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:99px;background:rgba(40,17,9,.8);color:#fff;font:700 14.5px var(--font-d)}
+.wf-l i{width:10px;height:10px;border-radius:50%;background:#ff4a4a;animation:wfGlow 1.8s ease-in-out infinite}
+.hw .aud{width:min(480px,100%);margin:0;padding:5px;border-radius:18px}
+.hw .aud-t{padding:13px 10px;font-size:17px!important;border-radius:13px}.hw .aud-pill{top:5px;bottom:5px;left:5px;border-radius:13px}
+.hw-c{max-width:min(760px,50vw);margin:auto 0;padding:22px 0}
+.hw h1{color:#fff!important;font:800 clamp(34px,3.35vw,58px)/1.08 var(--font-d)!important;letter-spacing:-.035em;margin:0 0 16px!important;padding:0!important;text-shadow:0 4px 26px rgba(20,6,2,.5);text-wrap:balance}
+.hw-s h1{margin-bottom:1.22em!important}
+.hw h1 .grad{background:linear-gradient(95deg,#ffd45e,#ff9a3d 60%,#ff6b4a);-webkit-background-clip:text;background-clip:text;text-shadow:none}
+.hw .lead{color:#fbeee4!important;font-weight:500;font-size:clamp(17px,1.2vw,20px)!important;line-height:1.5;margin:0 0 22px!important;max-width:600px}
+.hw .hero-ctas{gap:12px}
+.hw .hero-ctas .btn-light{background:#fff!important;color:#24140b!important;border-color:#fff!important}
+/* live facts: four small animated cards */
+.hw .facts.fx{gap:16px!important;padding:0;background:none!important;box-shadow:none;border-radius:0;margin-bottom:28px}
+.hw .fx .fact{--c:#d9480f;--d:#ffb27d;position:relative;display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:108px;padding:14px 16px!important;border:0!important;border-radius:24px!important;background:linear-gradient(150deg,#fff 30%,var(--b,#ffe4d0))!important;color:#24140b;box-shadow:0 22px 40px -20px rgba(8,2,28,.8);transition:transform .35s cubic-bezier(.34,1.5,.64,1),box-shadow .3s}
+.hw .fx .f2{--c:#0b7f72;--d:#7fdccd;--b:#c9f3ea}.hw .fx .f3{--c:#c92a55;--d:#ff9db6;--b:#ffd6e1}.hw .fx .f4{--c:#1a66c9;--d:#8dbdf7;--b:#d3e5ff}
+.hw .fx .fact:hover,.hw .fx .fact:focus-visible{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 32px 50px -20px rgba(8,2,28,.95)}
+.hw .fx .fact:focus-visible{outline:3px solid #ffd45e;outline-offset:3px}
+.fx .fg{flex:none;width:84px;height:66px;display:grid;place-items:center}.fx .f2 .fg,.fx .f3 .fg{width:70px;height:70px}
+.fx .fg svg{display:block;width:100%;height:100%;min-width:0;min-height:0;overflow:visible}
+.fx .fw{min-width:0;display:block}
+.hw .fx b{display:block;margin:0!important;font-size:27px!important;color:#24140b!important;white-space:nowrap}.fx b i{font-style:normal;font-variant-numeric:tabular-nums;color:var(--c)}
+.hw .fx small{display:block;color:#5e4637!important;font-size:14.5px!important;line-height:1.35}
+.fx em{display:block;margin-top:3px;font:700 13.5px/1.3 var(--font-d);font-style:normal;color:var(--c)}.fx em::after{content:" \2192"}
+
+/* pictures */
+.fs rect{fill:var(--c);transform-box:fill-box;transform-origin:50% 100%}.fs rect:nth-child(1){opacity:.72}.fs rect:nth-child(2){opacity:.79}.fs rect:nth-child(3){opacity:.86}.fs rect:nth-child(4){opacity:.93}
+.ft1 text{font:800 13px var(--font-d);fill:#fff;text-anchor:middle}
+.cf{fill:#fff;stroke:var(--c);stroke-width:4}.ca{fill:none;stroke:var(--d);stroke-width:9}.ct path{stroke:#9bcfc7;stroke-width:3;stroke-linecap:round}
+.ch,.cm{fill:none;stroke:#143c37;stroke-linecap:round;transform-origin:32px 32px}.ch{stroke-width:4.500;transform:rotate(60deg)}.cm{stroke-width:3}.cd{fill:#143c37}
+.rb{fill:#fff;stroke:#ffd0dc;stroke-width:7}.rf{fill:none;stroke:var(--c);stroke-width:7;stroke-linecap:round;stroke-dasharray:100}
+.rh path{fill:#ff9db6}.rh .rd{fill:#fff}.rh{transform-origin:32px 36px}
+.fk circle{fill:#f2b98f}.fk path{fill:var(--c)}.fk:nth-child(3n+2) path{fill:#ff8a3d}.fk:nth-child(3n) path{fill:#25a06a}
+/* play once, and again when pointed at */
+.go .fs rect{animation:fxUp .6s cubic-bezier(.34,1.5,.64,1) calc(var(--n)*.22s) backwards}@keyframes fxUp{from{transform:scaleY(.05)}}
+.go .ft1{animation:fxIn .4s .75s backwards}@keyframes fxIn{from{opacity:0}}
+.go .cm{animation:fxM 1.6s cubic-bezier(.4,.1,.3,1)}@keyframes fxM{to{transform:rotate(720deg)}}
+.go .ch{animation:fxH 1.6s cubic-bezier(.4,.1,.3,1)}@keyframes fxH{from{transform:rotate(0)}}
+.go .ca{stroke-dasharray:100;animation:fxA 1.6s cubic-bezier(.4,.1,.3,1)}@keyframes fxA{from{stroke-dashoffset:100}}
+.go .rf{animation:fxA 1.4s cubic-bezier(.4,.1,.3,1)}.go .rh{animation:fxP .6s cubic-bezier(.34,1.6,.64,1) .9s backwards}@keyframes fxP{from{transform:scale(.3)}}
+.go .fk circle,.go .fk path{animation:fxK .4s cubic-bezier(.34,1.7,.64,1) calc(var(--n)*.1s) backwards}@keyframes fxK{from{opacity:0;transform:translateY(12px) scale(.4)}}
+@media (max-width:1240px){.hw .fx .fact{padding:12px!important;gap:10px}.fx .fg{width:68px}.fx .f2 .fg,.fx .f3 .fg{width:56px;height:56px}.hw .fx b{font-size:22px!important}.hw .fx small{font-size:13px!important}.fx em{font-size:13px}}
+@media (max-width:1000px){.hw .facts.fx{grid-template-columns:1fr 1fr!important}}
+@media (max-width:720px){.hw .facts.fx{gap:12px!important}.hw .fx .fact{display:block;min-height:0;padding:14px 12px 13px!important;border-radius:20px!important;text-align:center}.fx .fg{display:block;margin:0 auto 8px;width:92px!important;height:58px!important}.fx em{font-size:13px;letter-spacing:-.01em}.hw .fx b{font-size:23px!important}}
+html[data-theme="dark"] .hw .fx .fact{background:linear-gradient(150deg,#fff 30%,var(--b,#ffe4d0))!important}
+html[data-theme="dark"] .hw .fx small{color:#5e4637!important}
+@media (prefers-reduced-motion:reduce){.hw .fx .fact{transition:none}}
+/* small-facts: compact fact cards on laptops and tablets */
+@media (min-width:721px){
+.hw .facts.fx{gap:12px!important}
+.hw .fx .fact{min-height:0!important;padding:8px 12px!important;gap:10px;border-radius:18px!important}
+.fx .fg{width:58px!important;height:44px!important}
+.fx .f2 .fg,.fx .f3 .fg{width:46px!important;height:46px!important}
+.hw .fx b{font-size:20px!important;line-height:1.15}
+.hw .fx small{font-size:13px!important;line-height:1.3}
+.fx em{margin-top:1px;font-size:12.5px!important}
+}
+@media (min-width:1300px){.hw .facts.fx{width:82%}}
+
+.hw .facts{display:grid;grid-template-columns:repeat(4,1fr)}
+.hw .facts.fx{margin:0!important}
+.hw .fx .fact{text-decoration:none}
+.hw-s .fg .a{fill:var(--c)}.hw-s .fg .b{fill:var(--d)}.hw-s .fg .w{fill:#fff}.hw-s .fg .k{fill:#f2b98f}.hw-s .fg .l{fill:none;stroke:var(--c);stroke-width:3.500;stroke-linecap:round;stroke-dasharray:1 7}
+.hw-s .go .fg svg{animation:fxP .6s cubic-bezier(.34,1.6,.64,1) backwards;transform-origin:50% 90%}.hw-s .f2.go .fg svg{animation-delay:.15s}.hw-s .f3.go .fg svg{animation-delay:.3s}.hw-s .f4.go .fg svg{animation-delay:.45s}
+/* the moving robot now lives beside "More than robotics", with three projects below */
+.aud-wrap ~ #audSchools > section:first-child,.aud-wrap ~ #audParents > section:first-child{padding-top:76px!important}
+.hm-st{width:100%;max-width:560px;justify-self:center}
+.hm-st .hero-visual{margin-top:0!important}
+.hm-st .hero-visual .d3{top:58px;right:120px;width:112px}.hm-st{position:relative}
+.hm{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px!important}
+.hm-c{display:flex;align-items:center;gap:16px;min-height:132px;padding:12px 20px 12px 14px;border-radius:26px;color:#24140b;text-decoration:none;background:#d8effa;box-shadow:0 20px 38px -26px rgba(90,40,10,.7);transition:transform .35s cubic-bezier(.34,1.5,.64,1)}
+.hm-c.m2{background:#ffeaa6}.hm-c.m3{background:#ffdcc2}
+.hm-c img{flex:none;width:118px;height:112px;object-fit:contain;transition:transform .4s cubic-bezier(.34,1.5,.64,1)}
+.hm-c b{display:block;font:800 20px/1.2 var(--font-d);letter-spacing:-.02em}.hm-c small{display:block;margin-top:4px;font-size:15px;line-height:1.4;color:#5a3e2c}
+.hm-c:hover{transform:translateY(-6px)}.hm-c:hover img{transform:scale(1.14) rotate(-4deg)}
+.hm-c:focus-visible{outline:3px solid #d9480f;outline-offset:3px}
+@media (min-width:1300px){.hw .facts.fx{width:86%}}
+@media (min-width:1001px) and (max-height:820px){#hero.hw{padding:16px 0 16px!important}.hw .aud-t{padding:10px;font-size:15.5px!important}.hw .aud{width:400px}.hw-c{padding:14px 0}.hw h1{font-size:clamp(30px,2.85vw,46px)!important;margin-bottom:10px!important}.hw-s h1{margin-bottom:1.2em!important}.hw-c{max-width:58vw}.hw .hero-ctas{gap:9px}.hw .hero-ctas .btn{padding-inline:18px}.hw .lead{font-size:16px!important;margin-bottom:14px!important}.hw .hero-ctas .btn{min-height:44px;padding-block:10px;font-size:15px}}
+@media (max-width:1000px){
+#hero.hw{display:block;padding:0 0 26px!important;min-height:0;background:#2a130b}
+.hw-p1{position:relative;inset:auto}
+.hw .wf-z{position:relative;top:auto;aspect-ratio:1200/771;animation:none}
+.wf-g{left:67.8%;top:27.8%}.wf-k{left:67.8%;top:27.8%}.wf-k b{width:5px;height:5px;--x:30px!important;--y:-40px!important}
+.hw::after{display:none}
+.hw-p1::after{content:"";position:absolute;inset:auto 0 -1px;height:55%;background:linear-gradient(180deg,rgba(42,19,11,0),rgba(42,19,11,.6) 45%,#2a130b 90%)}
+.hw>.wrap{margin-top:-15vw!important}
+.hw-c{max-width:none;padding:24px 0}.hw h1{font-size:clamp(34px,5.4vw,50px)!important}
+.hw .wf-l{right:auto;left:16px;top:16px;font-size:13px;padding:7px 13px}
+.hw .facts.fx{grid-template-columns:1fr 1fr!important}
+.hm{grid-template-columns:1fr 1fr 1fr;gap:12px}.hm-c{flex-direction:column;text-align:center;padding:14px 12px 16px;gap:8px}
+}
+@media (max-width:720px){
+.hw .wf-z{aspect-ratio:1170/1228}.hw .wf-z img{object-position:50% 0}
+.wf-g{left:56.5%;top:15.5%;width:44%;margin:-22% 0 0 -22%}.wf-k{left:56.5%;top:15.5%}
+.hw>.wrap{margin-top:-42vw!important;width:auto}
+.hw .aud{width:100%}.hw .aud-t{padding:12px 6px;font-size:15.5px!important}
+.hw-c{padding:18px 0 20px}
+.hw h1{font-size:clamp(27px,8.1vw,40px)!important;line-height:1.1!important;margin-bottom:12px!important}.hw-s h1{margin-bottom:1.3em!important}
+.hw .lead{font-size:16px!important;margin-bottom:18px!important}
+.hw .hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hw .hero-ctas .btn{width:100%;min-height:50px;padding-inline:6px!important;font-size:13.5px!important;letter-spacing:-.01em;white-space:nowrap;justify-content:center}
+.hw-s .hero-ctas .btn:first-child{grid-column:1/-1;font-size:16px!important}
+.hw .hero-ctas .btn-light svg,.hw-p .hero-ctas .btn svg{display:none}
+.hw .facts.fx{gap:10px!important}
+.hw .fx .fact{display:grid!important;grid-template-columns:44px minmax(0,1fr);align-items:center;justify-content:start;column-gap:9px;min-height:0;text-align:left!important;padding:12px 10px!important;border-radius:18px!important}
+.hw .fx .fg{display:grid;width:44px!important;height:44px!important;margin:0!important}
+.hw .fx b{font-size:17.5px!important;line-height:1.15;letter-spacing:-.03em}.hw .fx small{font-size:13px!important;line-height:1.25}.hw .fx em{display:none}
+.aud-wrap ~ #audSchools > section:first-child,.aud-wrap ~ #audParents > section:first-child{padding-top:44px!important}
+.hm{grid-template-columns:1fr;gap:12px;margin-top:26px!important}.hm-c{flex-direction:row;text-align:left;min-height:104px;padding:8px 16px}.hm-c img{width:96px;height:88px}
+.cl,.wa{transition:opacity .25s,transform .3s,visibility .3s}.top-cta .cl,.top-cta .wa{opacity:0;visibility:hidden;transform:translateY(20px)}
+}
+@media (max-width:720px){.hm-st .hero-visual .d3{display:none!important}}
+@media (max-width:350px){.hw .fx .fg{display:none!important}.hw .fx .fact{display:block!important}.hw .hero-ctas{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.hw .wf-z,.wf-g,.wf-k b,.wf-l i,.hw .go *{animation:none!important}}
+</style>
+</head>
 <body class="pre" data-page="home">
 <a href="#book" class="sr-only">Skip to booking</a>
 <div class="progress" id="progress"></div>
@@ -1516,7 +1648,8 @@ img,svg,video{max-width:100%}
 </div>
 
 <main id="top">
-<div class="aud-wrap" id="audWrap"><div class="drones" aria-hidden="true"><div class="drone d1"><div class="bob"><svg viewBox="0 0 160 80" aria-hidden="true">
+<div class="aud-wrap" id="audWrap"><section class="hero hw" id="hero">
+<div class="hw-p1 wm"><div class="wf-z"><picture><source media="(max-width:720px)" srcset="images/workshops/science-show-tall.webp"><source media="(max-width:1000px)" srcset="images/workshops/science-show-phone.webp"><img src="images/workshops/science-show-wide.webp" srcset="images/workshops/science-show-mid.webp 1700w, images/workshops/science-show-wide.webp 2800w" sizes="100vw" alt="A TinyBots presenter shows a science experiment to a hall full of students" fetchpriority="high"></picture><i class="wf-g" aria-hidden="true"></i><i class="wf-k" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i></div></div><div class="drones" aria-hidden="true"><div class="drone d1"><div class="bob"><svg viewBox="0 0 160 80" aria-hidden="true">
 <defs><linearGradient id="dba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d1f5"/></linearGradient>
 <linearGradient id="bxa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff9a3d"/></linearGradient></defs>
 <g stroke="#14213d" stroke-width="3" stroke-linecap="round"><line x1="58" y1="36" x2="38" y2="20"/><line x1="102" y1="36" x2="122" y2="20"/><line x1="56" y1="42" x2="22" y2="30"/><line x1="104" y1="42" x2="138" y2="30"/></g>
@@ -1530,19 +1663,14 @@ img,svg,video{max-width:100%}
 <circle cx="52" cy="44" r="2.6" fill="#ff4a5e" class="led"/><circle cx="108" cy="44" r="2.6" fill="#22c55e" class="led l2"/>
 <path d="M62 54 L58 64 M98 54 L102 64 M54 64 H66 M94 64 H106" stroke="#14213d" stroke-width="2.6" stroke-linecap="round"/>
 <circle cx="80" cy="58" r="5" fill="#ff6b2c" stroke="#14213d" stroke-width="2"/>
-</svg></div></div></div><div class="wrap">
-  <div class="aud" role="tablist" aria-label="Choose who you are">
+</svg></div></div></div>
+<p class="wf-l wm"><i></i>Live science show at a school</p>
+<div class="wrap"><div class="aud" role="tablist" aria-label="Choose who you are">
     <button role="tab" id="audTabParents" class="aud-t" data-aud="parents" aria-selected="false" aria-controls="audParents"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>For Parents</span></button>
     <button role="tab" id="audTabSchools" class="aud-t" data-aud="schools" aria-selected="true" aria-controls="audSchools"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg><span>For Schools</span></button>
     <i class="aud-pill" aria-hidden="true"></i>
-  </div></div></div><div id="audSchools" class="aud-pane" role="tabpanel" aria-labelledby="audTabSchools"><!-- HERO -->
-<section class="hero" id="hero">
-  <div class="grid-lines"></div><div class="glow1"></div><div class="glow2"></div>
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <div id="heroCopy">
-          <h1 class="h-anim" id="heroH1">Empowering Schools Through Robotics, STEM &amp; <span class="ul"><span class="grad">Skill Education</span><svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ulg" x1="0" x2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#ff6b2c"/></linearGradient></defs><path d="M4 14 Q100 3 200 10 T396 6" stroke="url(#ulg)" stroke-width="6" fill="none" stroke-linecap="round"/></svg><span class="ul-car" aria-hidden="true"><svg viewBox="0 0 220 170" aria-hidden="true">
+  </div>
+<div class="hw-c hw-s" id="heroCopy"><h1 class="h-anim" id="heroH1">Empowering Schools Through Robotics, STEM &amp; <span class="ul"><span class="grad">Skill Education</span><svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ulg" x1="0" x2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#ff6b2c"/></linearGradient></defs><path d="M4 14 Q100 3 200 10 T396 6" stroke="url(#ulg)" stroke-width="6" fill="none" stroke-linecap="round"/></svg><span class="ul-car" aria-hidden="true"><svg viewBox="0 0 220 170" aria-hidden="true">
 <defs><linearGradient id="sbhc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8bff"/><stop offset="1" stop-color="#1f56d6"/></linearGradient>
 <linearGradient id="sphc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3250"/><stop offset=".5" stop-color="#11131f"/><stop offset="1" stop-color="#2b3250"/></linearGradient></defs>
 
@@ -1562,14 +1690,24 @@ img,svg,video{max-width:100%}
 <rect x="96" y="136" width="22" height="14" rx="2" fill="#ffd60a" stroke="#14213d" stroke-width="2"/>
 </g>
 <g><circle cx="64" cy="142" r="20" fill="#15151b"/><circle cx="64" cy="142" r="20" fill="none" stroke="#2c2c36" stroke-width="5" stroke-dasharray="3 3"/><g class="spin"><circle cx="64" cy="142" r="12.0" fill="#ffd60a"/><path d="M64 142 L64 131.0" transform="rotate(0.0 64 142)" stroke="#e0b400" stroke-width="3.5" stroke-linecap="round"/><path d="M64 142 L64 131.0" transform="rotate(72.0 64 142)" stroke="#e0b400" stroke-width="3.5" stroke-linecap="round"/><path d="M64 142 L64 131.0" transform="rotate(144.0 64 142)" stroke="#e0b400" stroke-width="3.5" stroke-linecap="round"/><path d="M64 142 L64 131.0" transform="rotate(216.0 64 142)" stroke="#e0b400" stroke-width="3.5" stroke-linecap="round"/><path d="M64 142 L64 131.0" transform="rotate(288.0 64 142)" stroke="#e0b400" stroke-width="3.5" stroke-linecap="round"/><circle cx="64" cy="142" r="3.2" fill="#b38b00"/></g></g><g><circle cx="160" cy="142" r="20" fill="#15151b"/><circle cx="160" cy="142" r="20" fill="none" stroke="#2c2c36" stroke-width="5" stroke-dasharray="3 3"/><g class="spin"><circle cx="160" cy="142" r="12.0" fill="#ffd60a"/><path d="M160 142 L160 131.0" transform="rotate(0.0 160 142)" stroke="#e0b400" stroke-width="3.5" stroke-linecap="round"/><path d="M160 142 L160 131.0" transform="rotate(72.0 160 142)" stroke="#e0b400" stroke-width="3.5" stroke-linecap="round"/><path d="M160 142 L160 131.0" transform="rotate(144.0 160 142)" stroke="#e0b400" stroke-width="3.5" stroke-linecap="round"/><path d="M160 142 L160 131.0" transform="rotate(216.0 160 142)" stroke="#e0b400" stroke-width="3.5" stroke-linecap="round"/><path d="M160 142 L160 131.0" transform="rotate(288.0 160 142)" stroke="#e0b400" stroke-width="3.5" stroke-linecap="round"/><circle cx="160" cy="142" r="3.2" fill="#b38b00"/></g></g>
-</svg></span></span></h1>
-          <p class="lead h-anim" id="heroLead">Practical learning solutions for schools through structured curricula, indigenous DIY kits, teacher training and hands-on experiential education.</p><p class="lead h-anim hero-lead2">From Robotics and Coding to CBSE Kaushal Bodh and Composite Skill Labs, TinyBots helps schools bring meaningful skill education into everyday classrooms.</p>
-          <div class="hero-ctas h-anim" id="heroCtas"><a href="#solutions" class="btn btn-primary">Explore School Solutions <svg class="i i-sm arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a href="#book" class="btn btn-light" data-bk-open="biz"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg> Schedule a School Demo</a><a href="downloads/TinyBots-Robotics-STEM-Brochure.pdf" download data-brochure class="btn btn-light"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Download Brochure</a></div>
-        </div>
-        <div class="hero-facts h-anim"><span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg> Established in 2012</span><span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg> Grades 2–12</span><span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/></svg> Indigenous DIY kits</span></div>
-      </div>
-
-      <div class="hero-visual">
+</svg></span></span></h1><p class="lead h-anim" id="heroLead">Practical learning solutions for schools through structured curricula, indigenous DIY kits, teacher training and hands-on experiential education.</p><div class="hero-ctas h-anim" id="heroCtas"><a href="#solutions" class="btn btn-primary">Explore School Solutions <svg class="i i-sm arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a href="#book" class="btn btn-light" data-bk-open="biz"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg> Schedule a School Demo</a><a href="downloads/TinyBots-Robotics-STEM-Brochure.pdf" download data-brochure class="btn btn-light"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Download Brochure</a></div></div>
+<div class="hw-c hw-p"><h1 class="ph-h1">Your Child's Journey into <span class="grad">Robotics, Coding &amp; Technology</span> Starts Here!</h1><p class="lead">Beyond our school partnerships, TinyBots offers practical technology learning opportunities directly to students.</p><div class="hero-ctas"><a href="#book" class="btn btn-primary" data-bk-open="parents">Book a Free Demo Class <svg class="i i-sm arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a href="#book" class="btn btn-light" data-bk-open="parents">Enquire About Batches</a></div></div>
+<div class="facts fx hw-s"><a class="fact f1" href="schools.html"><span class="fg"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="a" d="M6 28h52v30H6z"/><path class="b" d="M32 6 54 26H10z"/><path class="w" d="M27 42h10v16H27zM13 35h8v8h-8zM43 35h8v8h-8z"/><circle class="w" cx="32" cy="19" r="4"/></svg></span><span class="fw"><b><i>30</i>+</b><small>Schools associated</small><em>See school work</em></span></a><a class="fact f2" href="showcase.html#gallery"><span class="fg"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="k" cx="16" cy="22" r="8"/><path class="b" d="M3 50c0-22 26-22 26 0z"/><circle class="k" cx="48" cy="22" r="8"/><path class="b" d="M35 50c0-22 26-22 26 0z"/><circle class="k" cx="32" cy="27" r="9.5"/><path class="a" d="M16 60c0-27 32-27 32 0z"/></svg></span><span class="fw"><b><i>25,000</i>+</b><small>Students reached</small><em>See photos</em></span></a><a class="fact f3" href="#spectrum"><span class="fg"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="b" d="M4 44h12v16H4z"/><path class="b" d="M19 34h12v26H19z"/><path class="a" d="M34 22h12v38H34z"/><path class="a" d="M49 8h12v52H49z"/><path class="l" d="M6 34 24 22 40 10"/></svg></span><span class="fw"><b>Grades <i>2–12</i></b><small>Structured curricula</small><em>See the path</em></span></a><a class="fact f4" href="#intro"><span class="fg"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="b" d="M20 36 13 60l11-5 8 7 8-7 11 5-7-24z"/><circle class="a" cx="32" cy="25" r="20"/><circle class="w" cx="32" cy="25" r="14"/><path class="a" d="m32 14 3.300 7 7.700 1-5.600 5.300 1.400 7.700-6.800-3.700-6.800 3.700 1.400-7.700L21 22l7.700-1z"/></svg></span><span class="fw"><b>Since <i>2012</i></b><small>Established</small><em>About us</em></span></a></div>
+<div class="facts fx hw-p"><a class="fact f1" href="labs.html#workshops"><span class="fg"><svg viewBox="0 0 104 64" aria-hidden="true"><g class="fs"><rect style="--n:0.0" x="2.0" y="48" width="17.500" height="14" rx="4"/><rect style="--n:0.6" x="22.6" y="38" width="17.500" height="24" rx="4"/><rect style="--n:1.2" x="43.2" y="28" width="17.500" height="34" rx="4"/><rect style="--n:1.8" x="63.8" y="18" width="17.500" height="44" rx="4"/><rect style="--n:2.4" x="84.4" y="8" width="17.500" height="54" rx="4"/></g><g class="ft1"><text x="10.8" y="59.5">1</text><text x="31.4" y="56.5">2</text><text x="52.0" y="53.5">3</text><text x="72.6" y="50.5">4</text><text x="93.2" y="47.5">5</text></g></svg></span><span class="fw"><b><i data-to="5">5</i> levels</b><small>Grade 1 to Grade 10</small><em>See the levels</em></span></a><a class="fact f2" href="labs.html#ways"><span class="fg"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" class="cf"/><path class="ca" pathLength="100" d="M32 14A18 18 0 0 1 47.600 23"/><g class="ct"><path d="M32 8v5M56 32h-5M32 56v-5M8 32h5"/></g><path class="ch" d="M32 32V19"/><path class="cm" d="M32 32V12"/><circle cx="32" cy="32" r="3.400" class="cd"/></svg></span><span class="fw"><b><i data-to="2">2</i> hrs</b><small>Per hands-on class</small><em>See class times</em></span></a><a class="fact f3" href="labs.html#builds"><span class="fg"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="rb"/><circle cx="32" cy="32" r="26" class="rf" pathLength="100" transform="rotate(-90 32 32)"/><g class="rh"><path d="M18 32 32 20l14 12v13a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2z"/><path class="rd" d="M28 47v-9h8v9"/></g></svg></span><span class="fw"><b><i data-to="100">100</i>%</b><small>Builds go home</small><em>See the builds</em></span></a><a class="fact f4" href="labs.html#faq"><span class="fg"><svg viewBox="0 0 103 62" aria-hidden="true"><g class="fk" style="--n:0" transform="translate(9 12)"><circle cx="0" cy="0" r="5.4"/><path d="M-7 16v-3.500a7 7 0 0 1 14 0V16z"/></g><g class="fk" style="--n:1" transform="translate(26 12)"><circle cx="0" cy="0" r="5.4"/><path d="M-7 16v-3.500a7 7 0 0 1 14 0V16z"/></g><g class="fk" style="--n:2" transform="translate(43 12)"><circle cx="0" cy="0" r="5.4"/><path d="M-7 16v-3.500a7 7 0 0 1 14 0V16z"/></g><g class="fk" style="--n:3" transform="translate(60 12)"><circle cx="0" cy="0" r="5.4"/><path d="M-7 16v-3.500a7 7 0 0 1 14 0V16z"/></g><g class="fk" style="--n:4" transform="translate(77 12)"><circle cx="0" cy="0" r="5.4"/><path d="M-7 16v-3.500a7 7 0 0 1 14 0V16z"/></g><g class="fk" style="--n:5" transform="translate(94 12)"><circle cx="0" cy="0" r="5.4"/><path d="M-7 16v-3.500a7 7 0 0 1 14 0V16z"/></g><g class="fk" style="--n:6" transform="translate(9 42)"><circle cx="0" cy="0" r="5.4"/><path d="M-7 16v-3.500a7 7 0 0 1 14 0V16z"/></g><g class="fk" style="--n:7" transform="translate(26 42)"><circle cx="0" cy="0" r="5.4"/><path d="M-7 16v-3.500a7 7 0 0 1 14 0V16z"/></g><g class="fk" style="--n:8" transform="translate(43 42)"><circle cx="0" cy="0" r="5.4"/><path d="M-7 16v-3.500a7 7 0 0 1 14 0V16z"/></g><g class="fk" style="--n:9" transform="translate(60 42)"><circle cx="0" cy="0" r="5.4"/><path d="M-7 16v-3.500a7 7 0 0 1 14 0V16z"/></g><g class="fk" style="--n:10" transform="translate(77 42)"><circle cx="0" cy="0" r="5.4"/><path d="M-7 16v-3.500a7 7 0 0 1 14 0V16z"/></g><g class="fk" style="--n:11" transform="translate(94 42)"><circle cx="0" cy="0" r="5.4"/><path d="M-7 16v-3.500a7 7 0 0 1 14 0V16z"/></g></svg></span><span class="fw"><b>≤ <i data-to="12">12</i></b><small>Kids per batch</small><em>Read the answers</em></span></a></div>
+</div></section></div><div id="audSchools" class="aud-pane" role="tabpanel" aria-labelledby="audTabSchools">
+<!-- H02 INTRO -->
+<section id="intro" class="hs">
+  <div class="wrap hs-two">
+    <div class="reveal">
+      <span class="eyebrow"><span class="dot"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></span>About TinyBots</span>
+      <h2 class="h2">More Than Robotics. <span class="grad">A Complete Skill Education Partner.</span></h2>
+      <p class="lead">At TinyBots, we believe that children learn best when they create, experiment and discover things themselves.</p>
+      <p class="hs-p">From Robotics and Coding to CBSE Kaushal Bodh and Composite Skill Labs, TinyBots helps schools bring meaningful skill education into everyday classrooms.</p>
+      <p class="hs-p">Established in 2012, TinyBots, an initiative of ES Solutions Pvt. Ltd., works with schools to make experiential learning an integral part of education.</p>
+      <p class="hs-p">We design and deliver structured Robotics, STEM and skill education programs supported by indigenous DIY kits, practical curriculum, teacher training and implementation support.</p>
+      <p class="hs-p">Our approach goes beyond introducing technologies. We focus on developing curiosity, creativity, problem-solving abilities and practical skills through actual making and experimentation.</p>
+    </div>
+    <div class="ph-stage hm-st" id="ihStage"><div class="hero-visual">
         <div class="drone d3" aria-hidden="true"><div class="bob"><svg viewBox="0 0 160 120" aria-hidden="true">
 <defs><linearGradient id="dbc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7dcf5"/></linearGradient>
 <linearGradient id="bxc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff9a3d"/></linearGradient></defs>
@@ -1635,31 +1773,9 @@ img,svg,video{max-width:100%}
 </svg></div>
                     <span class="stage-tag"><span class="rec"></span>LIVE CLASS</span>
         </div>
-      </div>
-    </div>
-
-      </div>
-</section>
-
-<!-- H02 INTRO -->
-<section id="intro" class="hs">
-  <div class="wrap hs-two">
-    <div class="reveal">
-      <span class="eyebrow"><span class="dot"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></span>About TinyBots</span>
-      <h2 class="h2">More Than Robotics. <span class="grad">A Complete Skill Education Partner.</span></h2>
-      <p class="lead">At TinyBots, we believe that children learn best when they create, experiment and discover things themselves.</p>
-      <p class="hs-p">Established in 2012, TinyBots, an initiative of ES Solutions Pvt. Ltd., works with schools to make experiential learning an integral part of education.</p>
-      <p class="hs-p">We design and deliver structured Robotics, STEM and skill education programs supported by indigenous DIY kits, practical curriculum, teacher training and implementation support.</p>
-      <p class="hs-p">Our approach goes beyond introducing technologies. We focus on developing curiosity, creativity, problem-solving abilities and practical skills through actual making and experimentation.</p>
-    </div>
-    <div class="hs-collage reveal" id="collage">
-      <figure class="c1 cut" tabindex="0"><img class="cutout" src="images/gripper-studio.webp" alt="The TinyBots gripper robot: black plates, yellow gears and a white claw" loading="lazy" width="927" height="844"><figcaption>Robotic gripper arm</figcaption></figure>
-      <figure class="c2 cut" tabindex="0"><img class="cutout" src="images/solar-car-card.webp" alt="The TinyBots solar car with a tilting solar panel" loading="lazy" width="972" height="903"><figcaption>Solar car</figcaption></figure>
-      <figure class="c3 cut" tabindex="0"><img class="cutout" src="images/robot-buddy-studio.webp" alt="The TinyBots orange robot buddy with black arms" loading="lazy" width="714" height="914"><figcaption>Robot buddy</figcaption></figure>
-      <div class="hs-since"><b>2012</b><span>Established</span></div>
-    </div>
+      </div></div>
   </div>
-<script>document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document.querySelectorAll('.hs-collage'),function(c){var fs=[].slice.call(c.querySelectorAll('figure'));
+<div class="wrap hm reveal"><a class="hm-c m1" href="labs.html#builds"><img src="images/robot-buddy-studio.webp" alt="Orange robot buddy with a happy face" loading="lazy"><span><b>Robot buddy</b><small>A first robot with moving arms</small></span></a><a class="hm-c m2" href="labs.html#builds"><img src="images/solar-car-card.webp" alt="Blue solar car with a tilting panel" loading="lazy"><span><b>Solar car</b><small>Drives on sunlight alone</small></span></a><a class="hm-c m3" href="labs.html#builds"><img src="images/gripper-studio.webp" alt="Gripper robot with a white claw" loading="lazy"><span><b>Robotic gripper arm</b><small>Picks things up by remote</small></span></a></div><script>document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document.querySelectorAll('.hs-collage'),function(c){var fs=[].slice.call(c.querySelectorAll('figure'));
 fs.forEach(function(f){f.addEventListener('click',function(e){var on=!f.classList.contains('up');fs.forEach(function(x){x.classList.remove('up')});if(on)f.classList.add('up');c.classList.toggle('has-up',on);});
 f.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=f.getBoundingClientRect();f.style.setProperty('--tx',((e.clientX-r.left)/r.width-.5)*10+'deg');f.style.setProperty('--ty',((e.clientY-r.top)/r.height-.5)*-10+'deg');});
 f.addEventListener('pointerleave',function(){f.style.removeProperty('--tx');f.style.removeProperty('--ty');});});
@@ -1982,24 +2098,7 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.fo
     </div>
   </div>
 </section>
-</div><div id="audParents" class="aud-pane" role="tabpanel" aria-labelledby="audTabParents" hidden><section class="ph-hero" id="p-hero">
-  <div class="wrap ph-grid">
-    <div class="ph-copy reveal">
-      <span class="eyebrow"><span class="dot"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg></span>For Parents · Student Programs</span>
-      <h1 class="ph-h1">Your Child's Journey into <span class="grad">Robotics, Coding &amp; Technology</span> Starts Here!</h1>
-      <p class="lead">Beyond our school partnerships, TinyBots offers practical technology learning opportunities directly to students.</p>
-      <p class="ph-sub">At TinyBots, we believe that children learn best when they create, experiment and discover things themselves.</p>
-      <div class="hero-ctas"><a href="#book" class="btn btn-primary" data-bk-open="parents">Book a Free Demo Class <svg class="i i-sm arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a href="#book" class="btn btn-light" data-bk-open="parents">Enquire About Batches</a></div>
-      <ul class="ph-facts">
-        <li><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Alandi Road Training Centre, Pune</li>
-        <li><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.94a.5.5 0 0 0-.78-.42L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg> Personalised 1:1 Online Learning</li>
-        <li><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg> Weekday &amp; weekend batches</li>
-        <li><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg> Since 2012</li>
-      </ul>
-    </div>
-    <div class="ph-stage" id="phStage"></div>
-  </div>
-</section><section class="hs" id="p-about">
+</div><div id="audParents" class="aud-pane" role="tabpanel" aria-labelledby="audTabParents" hidden><section class="hs" id="p-about">
   <div class="wrap hs-two">
     <div class="reveal">
       <span class="eyebrow"><span class="dot"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></span>For Students</span>
@@ -2009,14 +2108,9 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.fo
       <p class="hs-p">You work with DIY kits, motors, circuits and code. If something doesn't work the first time, you find out why and fix it. That is how inventors learn.</p>
       <p class="hs-p">Along the way, you become more curious, more creative and better at solving problems. And you take the DIY projects you build home.</p>
     </div>
-    <div class="hs-collage reveal">
-      <figure class="c1 cut" tabindex="0"><img class="cutout" src="images/gripper-studio.webp" alt="The TinyBots gripper robot: black plates, yellow gears and a white claw" loading="lazy" width="927" height="844"><figcaption>Robotic gripper arm</figcaption></figure>
-      <figure class="c2 cut" tabindex="0"><img class="cutout" src="images/solar-car-card.webp" alt="The TinyBots solar car with a tilting solar panel" loading="lazy" width="972" height="903"><figcaption>Solar car</figcaption></figure>
-      <figure class="c3 cut" tabindex="0"><img class="cutout" src="images/robot-buddy-studio.webp" alt="The TinyBots orange robot buddy with black arms" loading="lazy" width="714" height="914"><figcaption>Robot buddy</figcaption></figure>
-      <div class="hs-since"><b>2012</b><span>Established</span></div>
-    </div>
+    <div class="ph-stage hm-st" id="phStage"></div>
   </div>
-</section><section class="dark hs" id="p-get"><div class="bg-glow"></div>
+<div class="wrap hm reveal"><a class="hm-c m1" href="labs.html#builds"><img src="images/robot-buddy-studio.webp" alt="Orange robot buddy with a happy face" loading="lazy"><span><b>Robot buddy</b><small>A first robot with moving arms</small></span></a><a class="hm-c m2" href="labs.html#builds"><img src="images/solar-car-card.webp" alt="Blue solar car with a tilting panel" loading="lazy"><span><b>Solar car</b><small>Drives on sunlight alone</small></span></a><a class="hm-c m3" href="labs.html#builds"><img src="images/gripper-studio.webp" alt="Gripper robot with a white claw" loading="lazy"><span><b>Robotic gripper arm</b><small>Picks things up by remote</small></span></a></div></section><section class="dark hs" id="p-get"><div class="bg-glow"></div>
   <div class="wrap" style="position:relative">
     <div class="head center reveal"><span class="eyebrow"><span class="dot"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>What Your Child Gets</span><h2 class="h2">Not Just Assembly. <span class="grad">Real Understanding.</span></h2>
       <p class="lead">The emphasis is on understanding the underlying concepts and actually building working projects.</p></div>
@@ -2114,7 +2208,7 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.fo
     <div class="head center reveal"><span class="eyebrow"><span class="dot"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>Camps &amp; Events</span>
       <h2 class="h2">Where Young Inventors <span class="grad">Shine</span></h2>
       <p class="lead">Real moments from our summer camps, live shows and workshops.</p></div>
-    <div class="pe reveal"><figure class="pe-big"><img src="images/workshops/science-park-group.webp" alt="Our campers at Pimpri Chinchwad Science Park" loading="lazy" width="1200" height="900"><figcaption><b>Our campers at Pimpri Chinchwad Science Park</b><span>Summer camp</span></figcaption></figure><figure><img src="images/moments/certificates.webp" alt="Workshop certificates, proudly earned" loading="lazy" width="1200" height="900"><figcaption><b>Certificates earned</b></figcaption></figure><figure><img src="images/moments/science-show.webp" alt="A live science show for the whole school" loading="lazy" width="1200" height="900"><figcaption><b>Live science show</b></figcaption></figure><figure><img src="images/moments/kit-event.webp" alt="Building kits together at a live event" loading="lazy" width="1200" height="900"><figcaption><b>Building together</b></figcaption></figure><figure><img src="images/moments/bootcamp.webp" alt="Showing projects at the Diwali bootcamp" loading="lazy" width="1200" height="900"><figcaption><b>Diwali bootcamp</b></figcaption></figure></div>
+    <div class="pe reveal"><figure class="pe-big"><img src="images/workshops/science-park-group.webp" alt="Our campers at Pimpri Chinchwad Science Park" loading="lazy" width="1200" height="900"><figcaption><b>Our campers at Pimpri Chinchwad Science Park</b><span>Summer camp</span></figcaption></figure><figure><img src="images/moments/certificates.webp" alt="Workshop certificates, proudly earned" loading="lazy" width="1200" height="900"><figcaption><b>Certificates earned</b></figcaption></figure><figure><img src="images/workshops/boat-launch.webp" alt="Students launch the solar boats they built" loading="lazy" width="1200" height="900"><figcaption><b>Solar boat launch</b></figcaption></figure><figure><img src="images/moments/kit-event.webp" alt="Building kits together at a live event" loading="lazy" width="1200" height="900"><figcaption><b>Building together</b></figcaption></figure><figure><img src="images/moments/bootcamp.webp" alt="Showing projects at the Diwali bootcamp" loading="lazy" width="1200" height="900"><figcaption><b>Diwali bootcamp</b></figcaption></figure></div>
     <p class="ph-more"><a href="showcase.html" class="hs-link">See all photos and videos <svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
   </div>
 </section><section id="students" class="dark hs">
@@ -2211,7 +2305,7 @@ var P={parents:document.getElementById('audParents'),schools:document.getElement
 var tabs=[].slice.call(bar.querySelectorAll('.aud-t'));
 function set(k,scroll,anim){if(!P[k])return;bar.dataset.on=k;document.documentElement.classList.toggle('aud-p',k==='parents');
  /* one moving robot stage, shown at the top of whichever view is open */
- var st=document.querySelector('.hero-visual'),to=k==='parents'?document.getElementById('phStage'):document.querySelector('#hero .hero-grid');if(st&&to&&st.parentNode!==to)to.appendChild(st);
+ var st=document.querySelector('.hero-visual'),to=k==='parents'?document.getElementById('phStage'):document.getElementById('ihStage');if(st&&to&&st.parentNode!==to)to.appendChild(st);
  tabs.forEach(function(t){var on=t.dataset.aud===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
  Object.keys(P).forEach(function(x){P[x].hidden=(x!==k);});
  if(anim){P[k].classList.remove('aud-in');void P[k].offsetWidth;P[k].classList.add('aud-in');}
@@ -2234,6 +2328,14 @@ var start='schools';
 if(location.hash==='#parents')start='parents';else if(location.hash&&location.hash!=='#parents'){var t=document.getElementById(location.hash.slice(1));if(t&&P.schools.contains(t))start='schools';}
 set(start,false,false);
 })();</script>
+<script>
+/* home-photo: play the small card pictures when a view opens, and keep the round buttons off the main buttons on phones */
+(function(){var h=document.getElementById('hero');if(!h)return;var root=document.documentElement,small=matchMedia('(max-width:720px)');
+function play(){[].forEach.call(h.querySelectorAll('.fact'),function(a){a.classList.remove('go');void a.offsetWidth;a.classList.add('go')})}
+var was=root.classList.contains('aud-p');new MutationObserver(function(){var n=root.classList.contains('aud-p');if(n!==was){was=n;play();check()}}).observe(root,{attributes:true,attributeFilter:['class']});
+function check(){var b=h.querySelector((was?'.hw-c.hw-p':'.hw-c.hw-s')+' .hero-ctas');document.body.classList.toggle('top-cta',small.matches&&b.getBoundingClientRect().bottom>70)}
+var t;addEventListener('scroll',function(){if(!t)t=setTimeout(function(){t=0;check()},120)},{passive:true});addEventListener('resize',check);play();check()})();
+</script>
 </main>
 
 <div class="vm2" id="vm2" hidden role="dialog" aria-modal="true" aria-label="Video player"><button class="gl-x" id="vm2X" aria-label="Close video"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div><video id="vm2V" controls playsinline preload="metadata"></video><p id="vm2T"></p></div></div>
@@ -2634,7 +2736,7 @@ document.addEventListener('pointerout',e=>{ const b=e.target.closest&&e.target.c
 /* ---- hero parallax ---- */
 const st=document.querySelector('#stage');
 if(st){ const lights=[...st.querySelectorAll('.lights span')];
-  document.querySelector('.hero').addEventListener('pointermove',e=>{ const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
+  (st.closest('section')||document).addEventListener('pointermove',e=>{ const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
     lights.forEach((l,i)=>l.style.transform=`translate(${x*(14+i*10)}px,${y*(10+i*8)}px)`);
     st.style.transform=`perspective(1400px) rotateY(${x*5}deg) rotateX(${-y*4}deg)`; });
   st.style.transition='transform .4s ease-out'; }
