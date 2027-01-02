@@ -1593,6 +1593,14 @@ html[data-theme="dark"] .hw .fx small{color:#5e4637!important}
 .hm{grid-template-columns:1fr;gap:12px;margin-top:26px!important}.hm-c{flex-direction:row;text-align:left;min-height:104px;padding:8px 16px}.hm-c img{width:96px;height:88px}
 .cl,.wa{transition:opacity .25s,transform .3s,visibility .3s}.top-cta .cl,.top-cta .wa{opacity:0;visibility:hidden;transform:translateY(20px)}
 }
+/* robot-free: the moving robot stands on the page, with no box behind it */
+.hm-st .stage{background:none!important;box-shadow:none!important;border-radius:0;overflow:visible}
+.hm-st .stage .lights,.hm-st .stage .desk,.hm-st .stage-tag{display:none!important}
+.hm-st .stage .bot{width:74%;top:51%}
+.hm-st .stage .d5{left:-3%;top:12%;width:27%}
+.hm-st .hero-visual .d3{top:20px;right:104px;width:124px}
+html:not([data-theme="dark"]) .hm-st .stage .d5 line,html:not([data-theme="dark"]) .hm-st .stage .d5 path[stroke-linecap=round]:not([stroke="#fff"]){stroke:#14213d}
+.hm-st .stage .d5 svg{filter:none}
 @media (max-width:720px){.hm-st .hero-visual .d3{display:none!important}}
 @media (max-width:350px){.hw .fx .fg{display:none!important}.hw .fx .fact{display:block!important}.hw .hero-ctas{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.hw .wf-z,.wf-g,.wf-k b,.wf-l i,.hw .go *{animation:none!important}}
